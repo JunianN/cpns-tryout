@@ -38,6 +38,14 @@ npm test          # unit test
 npm run build     # type-check + build ke dist/
 ```
 
+## Deploy
+
+Live di **https://juniann.github.io/cpns-tryout/**
+
+Setiap push ke `master` otomatis menjalankan test, build, lalu deploy ke GitHub Pages lewat
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Build memakai `base: './'`, jadi `dist/`
+juga bisa di-host di sub-path mana pun.
+
 ## Struktur
 
 ```
