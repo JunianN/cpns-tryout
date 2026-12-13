@@ -303,7 +303,7 @@ export const twk: Question[] = [
     ],
     answer: 'C',
     explanation:
-      'Pasal 29 ayat (1): negara berdasar atas Ketuhanan Yang Maha Esa. Pasal 29 ayat (2): negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya dan beribadat menurut agama dan kepercayaannya itu.',
+      'Pasal 29 ayat (1): negara berdasar atas Ketuhanan Yang Maha Esa. Pasal 29 ayat (2): negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu.',
   },
   {
     id: 'twk-020',
@@ -367,7 +367,7 @@ export const twk: Question[] = [
     ],
     answer: 'E',
     explanation:
-      'Pasal 22D ayat (1): DPD dapat mengajukan kepada DPR rancangan undang-undang yang berkaitan dengan otonomi daerah, hubungan pusat dan daerah, pembentukan serta pemekaran daerah, dan pengelolaan sumber daya alam.',
+      'Pasal 22D ayat (1): DPD dapat mengajukan kepada DPR rancangan undang-undang yang berkaitan dengan otonomi daerah, serta bidang lain yang terkait daerah, antara lain hubungan pusat dan daerah, pembentukan dan pemekaran daerah, serta pengelolaan sumber daya alam.',
   },
   {
     id: 'twk-024',
