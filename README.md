@@ -19,7 +19,17 @@ Aplikasi web untuk latihan dan simulasi **Seleksi Kompetensi Dasar (SKD) CPNS**:
 | TKP | 45 | Setiap opsi bernilai 1–5 | 225 | 166 |
 
 Nilai ini ada di [`src/lib/config.ts`](src/lib/config.ts). Perbarui bila ada ketentuan baru dari KemenPANRB.
-Selama bank soal belum mencapai komposisi penuh, jumlah soal, durasi, dan passing grade disesuaikan secara proporsional.
+
+## Bank soal
+
+| Tes | Jumlah | Cakupan |
+| --- | --- | --- |
+| TWK | 33 | Pancasila, UUD 1945, lembaga negara, sejarah, wawasan nusantara, bela negara, integritas, bahasa negara |
+| TIU | 42 | Sinonim, antonim, analogi, silogisme, penalaran analitis, deret, aritmetika, soal cerita, peluang |
+| TKP | 45 | Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, anti-radikalisme |
+
+Semua soal ditulis sendiri dan dilengkapi pembahasan. Karena jumlah TWK dan TIU melebihi komposisi SKD, setiap simulasi
+mengambil acak sebagian soal. Kunci jawaban TWK/TIU tersebar merata di A–E agar tidak bisa ditebak dari polanya.
 
 ## Tech stack
 
@@ -67,11 +77,12 @@ Tambahkan objek ke file kategori yang sesuai di `src/data/questions/`. ID harus 
 - **TWK/TIU**: isi `answer` dengan kunci (`'A'`–`'E'`).
 - **TKP**: beri setiap opsi `score` 1–5, masing-masing tepat satu kali.
 
-`npm test` akan gagal bila ada ID ganda, kunci tidak valid, atau bobot TKP tidak lengkap.
+`npm test` akan gagal bila ada ID ganda, kunci tidak valid, bobot TKP tidak lengkap, atau jumlah soal suatu kategori
+kurang dari komposisi SKD. Saat menambah soal TWK/TIU, variasikan posisi kunci jawaban.
 
 ## Rencana pengembangan
 
-1. Perbanyak bank soal sampai minimal 3× komposisi SKD agar setiap simulasi bervariasi.
+1. Perbanyak bank soal sampai sekitar 3× komposisi SKD agar setiap simulasi lebih bervariasi.
 2. Soal bergambar (TIU figural): tambahkan field `image` pada `Question`.
 3. Statistik per sub-materi, untuk melihat topik yang paling sering salah.
 4. PWA/offline.

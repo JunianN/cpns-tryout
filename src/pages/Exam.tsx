@@ -215,7 +215,7 @@ export default function Exam() {
       </header>
 
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[1fr_300px]">
-        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <article className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="font-semibold text-slate-900">Soal {current + 1}</span>
             <CategoryBadge category={question.category} />
@@ -314,7 +314,7 @@ export default function Exam() {
         <aside
           className={`${
             navOpen ? 'block' : 'hidden'
-          } fixed inset-x-0 bottom-0 z-40 max-h-[75vh] overflow-y-auto rounded-t-2xl border-t border-slate-200 bg-white p-5 shadow-2xl lg:sticky lg:top-22 lg:z-auto lg:block lg:h-fit lg:max-h-none lg:overflow-visible lg:rounded-2xl lg:border lg:shadow-sm`}
+          } fixed inset-x-0 bottom-0 z-40 max-h-[75vh] overflow-y-auto rounded-t-2xl border-t border-slate-200 bg-white p-5 shadow-2xl lg:sticky lg:top-22 lg:z-auto lg:block lg:h-fit lg:max-h-[calc(100vh-7rem)] lg:rounded-2xl lg:border lg:shadow-sm`}
         >
           <div className="mb-4 flex items-center justify-between">
             <p className="font-semibold text-slate-900">Navigasi soal</p>

@@ -23,6 +23,13 @@ describe('bank soal', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it('jumlah soal tiap kategori minimal memenuhi komposisi SKD', () => {
+    for (const cat of ['TWK', 'TIU', 'TKP'] as const) {
+      expect(BY_CATEGORY[cat].length, cat).toBeGreaterThanOrEqual(SKD.composition[cat]);
+      expect(BY_CATEGORY[cat].every((q) => q.category === cat), cat).toBe(true);
+    }
+  });
+
   it('TWK/TIU punya kunci yang valid, TKP punya bobot 1–5 yang lengkap', () => {
     for (const q of ALL_QUESTIONS) {
       expect(q.options).toHaveLength(5);
