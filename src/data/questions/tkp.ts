@@ -657,4 +657,679 @@ export const tkp: Question[] = [
     ],
     explanation: 'Dialog dan pendampingan lebih efektif daripada larangan semata. Pihak yang kompeten dapat membantu deradikalisasi sejak dini.',
   },
+  {
+    id: 'tkp-046',
+    category: 'TKP',
+    topic: 'Pelayanan Publik',
+    text: 'Seorang warga mengeluh sudah tiga kali datang untuk urusan yang sama karena setiap petugas menyebutkan syarat yang berbeda. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Meminta maaf kepadanya, lalu memastikan syarat yang benar dan menuntaskan berkasnya hari itu juga', score: 4 },
+      { key: 'B', text: 'Memastikan syarat yang benar, menuntaskan berkasnya, lalu mengusulkan daftar syarat yang seragam', score: 5 },
+      { key: 'C', text: 'Menjelaskan bahwa perbedaan itu bukan kesalahan Anda dan ia seharusnya membaca aturan lebih teliti', score: 1 },
+      { key: 'D', text: 'Menyarankannya menemui petugas yang dulu melayaninya karena merekalah yang tahu riwayat berkasnya', score: 2 },
+      { key: 'E', text: 'Memberikan daftar syarat tertulis yang benar agar ia dapat melengkapinya pada kunjungan berikutnya', score: 3 },
+    ],
+    explanation:
+      'Menuntaskan urusan warga saja sudah baik, tetapi penyebabnya masih ada. Daftar syarat yang seragam mencegah warga lain mengalami hal yang sama.',
+  },
+  {
+    id: 'tkp-047',
+    category: 'TKP',
+    topic: 'Pelayanan Publik',
+    text: 'Seorang ibu hamil berdiri dalam antrean yang panjang, sedangkan kantor Anda belum memiliki loket prioritas. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Meminta pengantre di bagian depan untuk bersedia bertukar nomor secara sukarela', score: 3 },
+      { key: 'B', text: 'Mencarikannya tempat duduk dan memanggilnya ketika nomor antreannya sudah tiba', score: 4 },
+      { key: 'C', text: 'Membiarkannya tetap mengantre karena semua warga harus diperlakukan sama tanpa kecuali', score: 1 },
+      { key: 'D', text: 'Mendahulukannya dan menjelaskan alasannya dengan santun kepada para pengantre lain', score: 5 },
+      { key: 'E', text: 'Menunggu sampai ia sendiri yang meminta didahulukan, baru kemudian membantunya', score: 2 },
+    ],
+    explanation:
+      'Kelompok rentan berhak mendapat perlakuan khusus dalam pelayanan publik. Penjelasan kepada pengantre lain membuat keputusan itu dipahami sebagai aturan, bukan pilih kasih.',
+  },
+  {
+    id: 'tkp-048',
+    category: 'TKP',
+    topic: 'Pelayanan Publik',
+    text: 'Hasil survei menunjukkan kepuasan warga terhadap layanan unit Anda menurun. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mempelajari keluhan yang paling sering muncul dan mengajak tim memperbaikinya bertahap', score: 5 },
+      { key: 'B', text: 'Menunggu arahan pimpinan mengenai tindak lanjutnya karena survei adalah urusan manajemen', score: 2 },
+      { key: 'C', text: 'Memperbaiki cara kerja Anda sendiri dan berharap rekan lain melakukan hal yang sama', score: 3 },
+      { key: 'D', text: 'Mengusulkan kepada atasan agar diadakan rapat khusus untuk membahas hasil survei itu', score: 4 },
+      { key: 'E', text: 'Meragukan hasilnya karena warga yang puas biasanya tidak sempat mengisi survei semacam itu', score: 1 },
+    ],
+    explanation:
+      'Hasil survei berguna bila diikuti perbaikan nyata. Mengusulkan rapat adalah awal yang baik, tetapi mengenali masalah utama dan bergerak bersama tim memberi hasil lebih cepat.',
+  },
+  {
+    id: 'tkp-049',
+    category: 'TKP',
+    topic: 'Pelayanan Publik',
+    text: 'Seorang warga yang urusannya sudah selesai kembali ke loket membawa bingkisan makanan untuk Anda. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menerimanya karena nilainya kecil dan diberikan setelah seluruh urusannya selesai', score: 1 },
+      { key: 'B', text: 'Menerimanya dan membagikannya kepada semua rekan agar tidak menjadi milik pribadi', score: 2 },
+      { key: 'C', text: 'Menolaknya dengan ramah dan menjelaskan bahwa layanan ini memang hak setiap warga', score: 5 },
+      { key: 'D', text: 'Menerimanya karena sungkan, kemudian melaporkannya ke unit pengendali gratifikasi', score: 3 },
+      { key: 'E', text: 'Menolaknya dengan singkat, kemudian segera memanggil nomor antrean yang berikutnya', score: 4 },
+    ],
+    explanation:
+      'Pemberian yang terkait dengan jabatan sebaiknya ditolak sejak awal. Penjelasan yang ramah menjaga perasaan warga sekaligus memberi tahu bahwa layanan tidak memerlukan imbalan.',
+  },
+  {
+    id: 'tkp-050',
+    category: 'TKP',
+    topic: 'Pelayanan Publik',
+    text: 'Seorang warga dari desa yang jauh datang ke kantor Anda, padahal urusannya ditangani kantor lain di kota sebelah. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menuliskan alamat, jam layanan, dan daftar syarat kantor tujuan untuk ia bawa ke sana', score: 4 },
+      { key: 'B', text: 'Menerima berkasnya walaupun tahu bahwa berkas itu tidak dapat diproses di kantor Anda', score: 1 },
+      { key: 'C', text: 'Memberi tahu bahwa ia salah alamat dan memintanya mencari sendiri kantor yang benar', score: 2 },
+      { key: 'D', text: 'Menunjukkan kantor yang benar dan menyarankannya menelepon ke sana terlebih dahulu', score: 3 },
+      { key: 'E', text: 'Menghubungi kantor tujuan untuk memastikan syarat dan jadwalnya sebelum ia berangkat', score: 5 },
+    ],
+    explanation:
+      'Catatan alamat dan syarat sudah membantu, tetapi memastikannya langsung ke kantor tujuan mencegah warga menempuh perjalanan jauh dengan sia-sia.',
+  },
+  {
+    id: 'tkp-051',
+    category: 'TKP',
+    topic: 'Pelayanan Publik',
+    text: 'Anda baru menyadari telah memberikan informasi yang keliru kepada seorang warga yang sudah pulang. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menyiapkan informasi yang benar untuk disampaikan ketika ia datang kembali', score: 3 },
+      { key: 'B', text: 'Segera menghubunginya untuk meminta maaf dan menyampaikan informasi yang benar', score: 5 },
+      { key: 'C', text: 'Meminta rekan di bagian administrasi menghubunginya untuk menyampaikan ralat', score: 4 },
+      { key: 'D', text: 'Membiarkannya karena ia akan mengetahui informasi yang benar dari petugas lain', score: 1 },
+      { key: 'E', text: 'Menjadikan kejadian itu pelajaran agar tidak terulang kepada warga berikutnya', score: 2 },
+    ],
+    explanation:
+      'Kesalahan informasi perlu diralat secepatnya sebelum merugikan warga. Menyampaikannya sendiri menunjukkan tanggung jawab atas kesalahan yang Anda buat.',
+  },
+  {
+    id: 'tkp-052',
+    category: 'TKP',
+    topic: 'Pelayanan Publik',
+    text: 'Prosedur di unit Anda mengharuskan warga menuliskan data yang sama pada tiga formulir berbeda. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menjelaskan kepada warga bahwa prosedurnya memang demikian dan harus tetap diikuti', score: 2 },
+      { key: 'B', text: 'Membantu warga mengisi ketiga formulir itu supaya prosesnya terasa lebih ringan', score: 3 },
+      { key: 'C', text: 'Menyampaikan kepada atasan bahwa banyak warga mengeluhkan pengisian yang berulang', score: 4 },
+      { key: 'D', text: 'Mengusulkan penyederhanaan formulir kepada atasan disertai contoh rancangannya', score: 5 },
+      { key: 'E', text: 'Meminta warga mengisi satu formulir saja walaupun prosedur yang berlaku belum diubah', score: 1 },
+    ],
+    explanation:
+      'Menyampaikan keluhan warga sudah tepat, tetapi usulan yang disertai rancangan lebih mudah ditindaklanjuti. Melewati prosedur yang masih berlaku justru dapat merugikan warga.',
+  },
+  {
+    id: 'tkp-053',
+    category: 'TKP',
+    topic: 'Jejaring Kerja',
+    text: 'Instansi mitra terlambat mengirim data sehingga laporan bersama terancam mundur. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menghubungi mitra untuk memahami kendalanya dan mencari jalan keluar bersama-sama', score: 5 },
+      { key: 'B', text: 'Mengisi data mitra dengan angka perkiraan agar laporan tetap selesai tepat waktu', score: 1 },
+      { key: 'C', text: 'Melaporkan keterlambatan mitra kepada atasan agar unit Anda tidak ikut disalahkan', score: 2 },
+      { key: 'D', text: 'Menyusun bagian laporan yang datanya sudah tersedia sambil menunggu kabar mitra', score: 3 },
+      { key: 'E', text: 'Mengirim pengingat resmi kepada mitra disertai batas waktu baru yang lebih tegas', score: 4 },
+    ],
+    explanation:
+      'Memahami kendala mitra membuka peluang solusi, misalnya pengiriman bertahap, sekaligus menjaga hubungan kerja. Mengisi angka perkiraan sama dengan memalsukan data.',
+  },
+  {
+    id: 'tkp-054',
+    category: 'TKP',
+    topic: 'Jejaring Kerja',
+    text: 'Pimpinan memuji keberhasilan sebuah proyek dalam rapat dan hanya menyebut nama Anda, padahal itu hasil kerja tim. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Berterima kasih, lalu menyampaikan pujian itu kepada tim setelah rapat selesai', score: 4 },
+      { key: 'B', text: 'Menerimanya dengan bangga karena Anda merasa bekerja paling keras di dalam tim', score: 1 },
+      { key: 'C', text: 'Berterima kasih dan menyebutkan peran rekan-rekan satu tim saat itu juga', score: 5 },
+      { key: 'D', text: 'Berterima kasih dan tidak menambahkan apa pun karena itu penilaian pimpinan', score: 2 },
+      { key: 'E', text: 'Berterima kasih, lalu mentraktir rekan satu tim sebagai bentuk rasa syukur', score: 3 },
+    ],
+    explanation:
+      'Pengakuan paling berarti bila diberikan di tempat pujian itu disampaikan, sehingga pimpinan juga mengetahui kontribusi anggota tim yang lain.',
+  },
+  {
+    id: 'tkp-055',
+    category: 'TKP',
+    topic: 'Jejaring Kerja',
+    text: 'Anda bergabung dengan tim yang sudah lama bekerja bersama, tetapi cara kerjanya menurut Anda kurang efisien. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mengikuti cara kerja yang sudah ada dan hanya berpendapat ketika diminta oleh tim', score: 3 },
+      { key: 'B', text: 'Menyampaikan usulan cara kerja yang lebih efisien pada kesempatan rapat yang pertama', score: 4 },
+      { key: 'C', text: 'Membandingkannya dengan tim lama Anda yang menurut Anda bekerja dengan jauh lebih baik', score: 1 },
+      { key: 'D', text: 'Memakai cara Anda sendiri untuk tugas Anda tanpa memberi tahu anggota tim lainnya', score: 2 },
+      { key: 'E', text: 'Memahami alasan di balik cara kerja itu, lalu mengusulkan perbaikan bersama tim', score: 5 },
+    ],
+    explanation:
+      'Usulan lebih tepat sasaran dan lebih mudah diterima bila Anda memahami dahulu alasan cara kerja yang ada. Usulan yang terlalu cepat dapat melewatkan hal penting.',
+  },
+  {
+    id: 'tkp-056',
+    category: 'TKP',
+    topic: 'Jejaring Kerja',
+    text: 'Dalam rapat, seorang rekan menyampaikan ide yang pernah Anda ceritakan kepadanya, dan pimpinan menyukainya. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menyampaikan kepada rekan-rekan lain bahwa ide tersebut sebenarnya berasal dari Anda', score: 2 },
+      { key: 'B', text: 'Mendukung ide itu, lalu membicarakannya baik-baik berdua dengan rekan tersebut', score: 5 },
+      { key: 'C', text: 'Diam saja dalam rapat dan lebih berhati-hati ketika menceritakan ide berikutnya', score: 3 },
+      { key: 'D', text: 'Mendukung ide itu dan menawarkan diri membantu tanpa mengungkit asal-usulnya', score: 4 },
+      { key: 'E', text: 'Menyela rapat dan menegaskan di depan pimpinan bahwa ide tersebut adalah milik Anda', score: 1 },
+    ],
+    explanation:
+      'Kepentingan bersama didahulukan dengan mendukung ide yang baik. Pembicaraan pribadi menyelesaikan ganjalan secara jujur tanpa mempermalukan siapa pun.',
+  },
+  {
+    id: 'tkp-057',
+    category: 'TKP',
+    topic: 'Jejaring Kerja',
+    text: 'Unit lain enggan bekerja sama karena pernah kecewa dengan unit Anda sebelum Anda bertugas di sana. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menjalankan pekerjaan tanpa mereka dan mencantumkan penolakan itu di dalam laporan', score: 1 },
+      { key: 'B', text: 'Mencari unit lain yang bersedia membantu walaupun hasilnya mungkin kurang sesuai', score: 2 },
+      { key: 'C', text: 'Meminta atasan kedua unit untuk bertemu dan menyelesaikan persoalan tersebut', score: 3 },
+      { key: 'D', text: 'Menemui mereka untuk mendengar persoalannya dan menyepakati cara kerja yang baru', score: 5 },
+      { key: 'E', text: 'Meminta maaf atas kejadian lama dan meminta mereka memberi kesempatan sekali lagi', score: 4 },
+    ],
+    explanation:
+      'Kepercayaan pulih bila persoalan lama didengar dan ada kesepakatan yang mencegahnya terulang. Permintaan maaf saja belum mengubah cara kerja.',
+  },
+  {
+    id: 'tkp-058',
+    category: 'TKP',
+    topic: 'Jejaring Kerja',
+    text: 'Anda memandu rapat ketika dua bidang memperebutkan sisa anggaran untuk kegiatan yang berbeda. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mengajak kedua bidang menilai kegiatannya dengan kriteria yang disepakati bersama', score: 5 },
+      { key: 'B', text: 'Memberi waktu bicara yang sama, lalu menyerahkan keputusannya kepada pimpinan', score: 4 },
+      { key: 'C', text: 'Mendukung bidang yang lebih dekat dengan Anda karena Anda memahami kebutuhannya', score: 1 },
+      { key: 'D', text: 'Mengadakan pemungutan suara agar rapat dapat segera selesai dan tidak berlarut-larut', score: 2 },
+      { key: 'E', text: 'Mengusulkan agar anggaran dibagi dua sama rata supaya kedua bidang merasa adil', score: 3 },
+    ],
+    explanation:
+      'Kriteria yang disepakati membuat keputusan berpusat pada manfaat kegiatan. Membagi rata terlihat adil, tetapi bisa membuat kedua kegiatan tidak berjalan.',
+  },
+  {
+    id: 'tkp-059',
+    category: 'TKP',
+    topic: 'Jejaring Kerja',
+    text: 'Seorang rekan mendadak meminta Anda menggantikan jadwal piketnya, padahal Anda sudah memiliki acara keluarga yang penting. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menyanggupinya dan membatalkan acara keluarga karena merasa tidak enak hati', score: 3 },
+      { key: 'B', text: 'Menawarkan untuk menggantikan sebagian waktunya setelah acara keluarga selesai', score: 4 },
+      { key: 'C', text: 'Menjelaskan bahwa Anda berhalangan dan membantunya mencari rekan pengganti', score: 5 },
+      { key: 'D', text: 'Menyanggupinya agar ia tenang walaupun kemungkinan besar Anda tidak dapat datang', score: 1 },
+      { key: 'E', text: 'Menolaknya dengan singkat karena Anda sudah memiliki rencana sendiri hari itu', score: 2 },
+    ],
+    explanation:
+      'Jujur tentang keterbatasan sambil ikut mencarikan solusi menjaga hubungan kerja dan memastikan piket tetap terisi penuh. Janji yang tidak ditepati paling merugikan.',
+  },
+  {
+    id: 'tkp-060',
+    category: 'TKP',
+    topic: 'Sosial Budaya',
+    text: 'Anda menjadi panitia kegiatan kantor yang jadwalnya ternyata bertepatan dengan waktu ibadah sebagian pegawai. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menyerahkan pilihannya kepada setiap pegawai karena ibadah adalah urusan pribadi', score: 2 },
+      { key: 'B', text: 'Mempersilakan pegawai yang beribadah meninggalkan acara tanpa mengubah susunannya', score: 3 },
+      { key: 'C', text: 'Mengusulkan jeda singkat di tengah acara bagi para pegawai yang hendak beribadah', score: 4 },
+      { key: 'D', text: 'Melanjutkan acara sesuai rencana karena jadwalnya sudah disetujui pimpinan kantor', score: 1 },
+      { key: 'E', text: 'Mengusulkan penyesuaian jadwal agar semua pegawai dapat beribadah dan ikut serta', score: 5 },
+    ],
+    explanation:
+      'Menyesuaikan jadwal sejak awal membuat tidak ada pegawai yang harus memilih antara ibadah dan acara. Jeda singkat membantu, tetapi waktunya belum tentu cukup.',
+  },
+  {
+    id: 'tkp-061',
+    category: 'TKP',
+    topic: 'Sosial Budaya',
+    text: 'Anda memimpin tim dengan anggota dari berbagai suku, dan mereka cenderung berkelompok menurut daerah asalnya. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Melarang anggota yang berasal dari daerah yang sama duduk dan bekerja berdekatan', score: 1 },
+      { key: 'B', text: 'Menyusun kelompok kerja yang berbaur dengan tujuan yang harus dicapai bersama-sama', score: 5 },
+      { key: 'C', text: 'Membiarkannya selama pekerjaan masing-masing kelompok tetap selesai tepat waktu', score: 2 },
+      { key: 'D', text: 'Mengingatkan semua anggota dalam rapat tentang pentingnya persatuan di dalam tim', score: 3 },
+      { key: 'E', text: 'Mengadakan kegiatan santai agar semua anggota tim dapat lebih saling mengenal', score: 4 },
+    ],
+    explanation:
+      'Bekerja menuju tujuan yang sama membangun kedekatan secara alami dan terus-menerus. Kegiatan santai juga baik, tetapi pengaruhnya biasanya sesaat.',
+  },
+  {
+    id: 'tkp-062',
+    category: 'TKP',
+    topic: 'Sosial Budaya',
+    text: 'Warga di wilayah tugas Anda menolak sebuah program pemerintah karena dianggap tidak sejalan dengan adat setempat. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menjelaskan manfaat program itu kepada warga dengan bahasa yang mudah dipahami', score: 4 },
+      { key: 'B', text: 'Tetap menjalankan program karena keputusan pemerintah wajib diikuti semua warga', score: 1 },
+      { key: 'C', text: 'Menunda program tanpa batas waktu sampai warga berubah pikiran dengan sendirinya', score: 2 },
+      { key: 'D', text: 'Berdialog dengan tokoh adat untuk mencari bentuk program yang diterima semua pihak', score: 5 },
+      { key: 'E', text: 'Melaporkan penolakan itu kepada atasan dan meminta petunjuk langkah berikutnya', score: 3 },
+    ],
+    explanation:
+      'Dialog menghargai adat sekaligus membuka jalan agar tujuan program tetap tercapai. Penjelasan satu arah belum menjawab alasan penolakan warga.',
+  },
+  {
+    id: 'tkp-063',
+    category: 'TKP',
+    topic: 'Sosial Budaya',
+    text: 'Dalam jamuan adat, Anda disuguhi hidangan yang tidak boleh Anda makan menurut keyakinan Anda. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menolaknya dengan santun, menjelaskan alasannya, dan tetap mengikuti jamuan', score: 5 },
+      { key: 'B', text: 'Menerima hidangan itu lalu menyisihkannya diam-diam agar tuan rumah tidak tersinggung', score: 3 },
+      { key: 'C', text: 'Mengambil hidangan lain yang boleh Anda makan tanpa memberi penjelasan apa pun', score: 4 },
+      { key: 'D', text: 'Menegur tuan rumah karena tidak menanyakan pantangan para tamu sebelum acara dimulai', score: 1 },
+      { key: 'E', text: 'Berpamitan lebih awal sebelum hidangan itu disajikan supaya Anda tidak perlu menolak', score: 2 },
+    ],
+    explanation:
+      'Penjelasan yang santun membuat tuan rumah memahami alasan Anda, dan tetap hadir menunjukkan penghormatan. Tanpa penjelasan, sikap Anda dapat disalahartikan.',
+  },
+  {
+    id: 'tkp-064',
+    category: 'TKP',
+    topic: 'Sosial Budaya',
+    text: 'Saat pemilihan ketua tim, seorang rekan mengatakan bahwa perempuan kurang cocok menjadi pemimpin. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Tidak menanggapinya karena setiap orang berhak memiliki pendapatnya masing-masing', score: 2 },
+      { key: 'B', text: 'Mengusulkan pemilihan secara tertutup supaya perdebatan itu tidak diperpanjang', score: 3 },
+      { key: 'C', text: 'Mengajak tim menilai semua calon berdasarkan kemampuan dan rekam jejaknya', score: 5 },
+      { key: 'D', text: 'Menyatakan tidak setuju dan menyebutkan contoh pemimpin perempuan yang berhasil', score: 4 },
+      { key: 'E', text: 'Menyetujuinya agar suasana tetap tenang dan ketua tim dapat segera ditetapkan', score: 1 },
+    ],
+    explanation:
+      'Mengarahkan tim pada kemampuan membuat pemilihan berjalan adil bagi semua calon. Membantah pendapat itu baik, tetapi belum memberi dasar penilaian yang objektif.',
+  },
+  {
+    id: 'tkp-065',
+    category: 'TKP',
+    topic: 'Sosial Budaya',
+    text: 'Beberapa warga berkeberatan karena tetangga baru yang berbeda keyakinan beribadah bersama keluarganya di rumah. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Meminta tetangga baru itu beribadah di tempat lain agar lingkungan kembali tenang', score: 1 },
+      { key: 'B', text: 'Tidak ikut campur karena khawatir hubungan Anda dengan warga lain menjadi renggang', score: 2 },
+      { key: 'C', text: 'Menyampaikan persoalan itu kepada ketua RT agar ditangani sesuai kewenangannya', score: 3 },
+      { key: 'D', text: 'Menjelaskan kepada warga yang berkeberatan bahwa beribadah adalah hak setiap orang', score: 4 },
+      { key: 'E', text: 'Mengajak mereka bermusyawarah dengan menjunjung hak setiap orang untuk beribadah', score: 5 },
+    ],
+    explanation:
+      'Musyawarah mempertemukan kedua pihak tanpa mengurangi hak beribadah yang dijamin konstitusi. Penjelasan sepihak benar isinya, tetapi belum memulihkan hubungan bertetangga.',
+  },
+  {
+    id: 'tkp-066',
+    category: 'TKP',
+    topic: 'Sosial Budaya',
+    text: 'Seorang pegawai baru di tim Anda menggunakan kursi roda, sedangkan ruang rapat berada di lantai dua tanpa lift. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Memindahkan rapat ke lantai satu setiap kali ia dijadwalkan hadir dalam rapat', score: 4 },
+      { key: 'B', text: 'Memindahkan rapat ke lantai satu dan mengusulkan perbaikan akses gedungnya', score: 5 },
+      { key: 'C', text: 'Membebaskannya dari kewajiban rapat dan mengirimkan notulennya setelah selesai', score: 1 },
+      { key: 'D', text: 'Meminta beberapa rekan mengangkatnya bersama kursi rodanya ke ruang rapat itu', score: 2 },
+      { key: 'E', text: 'Menyediakan sambungan daring supaya ia dapat mengikuti rapat dari meja kerjanya', score: 3 },
+    ],
+    explanation:
+      'Pegawai penyandang disabilitas berhak ikut serta secara setara. Memindahkan rapat mengatasi masalah hari itu, sedangkan perbaikan akses mengatasinya untuk seterusnya.',
+  },
+  {
+    id: 'tkp-067',
+    category: 'TKP',
+    topic: 'Sosial Budaya',
+    text: 'Pertemuan warga di daerah tugas Anda selalu diawali upacara adat yang cukup lama, sementara jadwal Anda padat. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Datang setelah upacara selesai dengan memberi tahu panitia terlebih dahulu', score: 3 },
+      { key: 'B', text: 'Mengikuti upacara itu, lalu meminta agar pembahasan sesudahnya dipersingkat', score: 4 },
+      { key: 'C', text: 'Mengirimkan materi saja karena upacara itu tidak berkaitan dengan tugas Anda', score: 1 },
+      { key: 'D', text: 'Mengikuti upacara itu dengan hormat dan mengatur jadwal Anda sejak awal', score: 5 },
+      { key: 'E', text: 'Meminta panitia memperpendek upacara adat karena Anda masih memiliki acara lain', score: 2 },
+    ],
+    explanation:
+      'Mengikuti upacara dengan utuh membangun kepercayaan warga. Dengan mengatur jadwal sejak awal, pembahasan sesudahnya juga tidak perlu dikorbankan.',
+  },
+  {
+    id: 'tkp-068',
+    category: 'TKP',
+    topic: 'Teknologi Informasi & Komunikasi',
+    text: 'Laptop dinas Anda yang menyimpan data warga hilang dalam perjalanan pulang. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Segera melapor kepada atasan dan pengelola TI agar akses ke datanya dapat diblokir', score: 5 },
+      { key: 'B', text: 'Mencarinya sendiri selama beberapa hari sebelum memutuskan memberi tahu kantor', score: 2 },
+      { key: 'C', text: 'Membuat laporan kehilangan di kantor polisi dan menunggu hasil pencariannya', score: 3 },
+      { key: 'D', text: 'Mengganti semua kata sandi Anda, lalu melapor ke kantor pada hari kerja berikutnya', score: 4 },
+      { key: 'E', text: 'Membeli laptop pengganti yang serupa tanpa memberitahukan kejadian itu kepada siapa pun', score: 1 },
+    ],
+    explanation:
+      'Risiko terbesar adalah kebocoran data warga, sehingga pemblokiran akses harus secepat mungkin. Menunda laporan sampai hari kerja berikutnya memberi waktu bagi penyalahgunaan.',
+  },
+  {
+    id: 'tkp-069',
+    category: 'TKP',
+    topic: 'Teknologi Informasi & Komunikasi',
+    text: 'Anda ingin memakai aplikasi kecerdasan buatan umum untuk merangkum dokumen dinas yang memuat data rahasia. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Memakainya karena hasilnya cepat dan banyak pegawai lain sudah melakukannya', score: 1 },
+      { key: 'B', text: 'Mencobanya untuk satu dokumen terlebih dahulu sebelum bertanya kepada atasan', score: 2 },
+      { key: 'C', text: 'Memeriksa aturan kantor dan tidak memasukkan data rahasia ke dalam aplikasi itu', score: 5 },
+      { key: 'D', text: 'Menghapus nama orang di dalam dokumen, lalu memakai aplikasi itu seperti biasa', score: 3 },
+      { key: 'E', text: 'Tidak memakainya sama sekali dan merangkum seluruh dokumen itu secara manual', score: 4 },
+    ],
+    explanation:
+      'Teknologi boleh dimanfaatkan selama mengikuti aturan dan kerahasiaan data terjaga. Menghapus nama saja belum tentu cukup karena isi dokumennya tetap rahasia.',
+  },
+  {
+    id: 'tkp-070',
+    category: 'TKP',
+    topic: 'Teknologi Informasi & Komunikasi',
+    text: 'Kantor menawarkan pelatihan pengolahan data secara daring pada sore hari, tetapi pelatihan itu tidak wajib. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mengikuti seluruh sesinya karena materinya berguna untuk pengembangan diri Anda', score: 4 },
+      { key: 'B', text: 'Tidak mendaftar karena pekerjaan Anda masih dapat dilakukan tanpa pelatihan itu', score: 1 },
+      { key: 'C', text: 'Menunggu pelatihan serupa yang bersifat wajib atau diadakan pada jam kerja biasa', score: 2 },
+      { key: 'D', text: 'Meminta rekaman dan materinya untuk dipelajari sendiri ketika ada waktu luang', score: 3 },
+      { key: 'E', text: 'Mengikutinya setelah menata pekerjaan, lalu menerapkan hasilnya di unit Anda', score: 5 },
+    ],
+    explanation:
+      'Belajar bernilai penuh bila diterapkan untuk memperbaiki pekerjaan unit, tanpa mengorbankan tugas yang sedang berjalan.',
+  },
+  {
+    id: 'tkp-071',
+    category: 'TKP',
+    topic: 'Teknologi Informasi & Komunikasi',
+    text: 'Anda melihat kabar palsu tentang layanan kantor Anda ramai dibagikan di media sosial. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Memberi tahu rekan-rekan di kantor agar tidak ikut menyebarkan kabar palsu tersebut', score: 3 },
+      { key: 'B', text: 'Melaporkannya kepada humas disertai bukti agar klarifikasi resmi segera terbit', score: 5 },
+      { key: 'C', text: 'Menuliskan informasi yang benar di kolom komentar dengan merujuk situs resmi kantor', score: 4 },
+      { key: 'D', text: 'Membalas unggahan itu dengan kata-kata yang keras supaya penyebarnya merasa jera', score: 1 },
+      { key: 'E', text: 'Mengabaikannya karena kabar seperti itu biasanya akan hilang dengan sendirinya', score: 2 },
+    ],
+    explanation:
+      'Klarifikasi dari saluran resmi paling dipercaya dan menjangkau lebih banyak orang. Komentar pribadi dapat membantu, tetapi bukan pernyataan resmi instansi.',
+  },
+  {
+    id: 'tkp-072',
+    category: 'TKP',
+    topic: 'Teknologi Informasi & Komunikasi',
+    text: 'Setelah pembaruan aplikasi kepegawaian, Anda menemukan celah yang membuat data pribadi pegawai lain dapat terlihat. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Memberitahukan celah itu kepada rekan-rekan agar mereka memeriksa datanya sendiri', score: 2 },
+      { key: 'B', text: 'Tidak membukanya lagi dan menganggap pengelola aplikasi akan menemukannya sendiri', score: 3 },
+      { key: 'C', text: 'Memberi tahu atasan langsung dan menyerahkan tindak lanjutnya kepada beliau', score: 4 },
+      { key: 'D', text: 'Melaporkannya kepada pengelola aplikasi dan tidak membuka data itu lebih jauh lagi', score: 5 },
+      { key: 'E', text: 'Memanfaatkannya untuk membandingkan tunjangan Anda dengan tunjangan pegawai lain', score: 1 },
+    ],
+    explanation:
+      'Pengelola aplikasi adalah pihak yang dapat menutup celah paling cepat. Menyebarkannya kepada rekan, walaupun berniat baik, justru memperbesar risiko.',
+  },
+  {
+    id: 'tkp-073',
+    category: 'TKP',
+    topic: 'Teknologi Informasi & Komunikasi',
+    text: 'Arsip di kantor Anda masih berupa kertas sehingga pencarian dokumen sering memakan waktu lama. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mengusulkan pemindaian bertahap dan memulainya dari arsip yang sering dicari', score: 5 },
+      { key: 'B', text: 'Membiarkannya karena cara tersebut sudah dipakai bertahun-tahun di kantor Anda', score: 1 },
+      { key: 'C', text: 'Meminta petugas arsip bekerja lebih cepat setiap kali Anda memerlukan dokumen', score: 2 },
+      { key: 'D', text: 'Menata ulang arsip kertas di meja Anda sendiri supaya lebih mudah ditemukan', score: 3 },
+      { key: 'E', text: 'Mengusulkan kepada pimpinan agar kantor membeli aplikasi pengelolaan arsip digital', score: 4 },
+    ],
+    explanation:
+      'Digitalisasi bertahap dapat dimulai dengan sarana yang ada dan manfaatnya segera terasa. Membeli aplikasi bisa menyusul, tetapi memerlukan anggaran dan waktu.',
+  },
+  {
+    id: 'tkp-074',
+    category: 'TKP',
+    topic: 'Teknologi Informasi & Komunikasi',
+    text: 'Jaringan internet kantor terputus satu jam sebelum batas pengiriman laporan. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Memberi tahu penerima laporan tentang gangguan itu dan menyepakati waktu baru', score: 4 },
+      { key: 'B', text: 'Mengirimnya keesokan hari tanpa pemberitahuan karena itu bukan kesalahan Anda', score: 1 },
+      { key: 'C', text: 'Mengirimnya melalui sambungan lain yang aman dan segera melaporkan gangguan itu', score: 5 },
+      { key: 'D', text: 'Mengantarkan laporan cetak keesokan harinya disertai penjelasan tentang gangguan', score: 2 },
+      { key: 'E', text: 'Melaporkan gangguan itu kepada petugas TI dan menunggu sampai jaringan pulih', score: 3 },
+    ],
+    explanation:
+      'Mencari jalan lain yang aman membuat laporan tetap tepat waktu, dan melaporkan gangguan membantu pegawai lain. Meminta waktu baru adalah pilihan berikutnya.',
+  },
+  {
+    id: 'tkp-075',
+    category: 'TKP',
+    topic: 'Profesionalisme',
+    text: 'Anda mengetahui seorang rekan beberapa kali memalsukan jam kehadirannya. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menyindirnya dengan halus supaya ia menyadari sendiri bahwa perbuatannya salah', score: 3 },
+      { key: 'B', text: 'Melaporkannya langsung kepada atasan disertai bukti yang Anda miliki', score: 4 },
+      { key: 'C', text: 'Meminta bantuannya agar kehadiran Anda juga diisikan ketika Anda terlambat', score: 1 },
+      { key: 'D', text: 'Membiarkannya karena kehadiran pegawai adalah tanggung jawab bagian kepegawaian', score: 2 },
+      { key: 'E', text: 'Mengingatkannya secara pribadi, dan melapor bila ia tetap mengulanginya', score: 5 },
+    ],
+    explanation:
+      'Teguran pribadi memberi kesempatan memperbaiki diri, dan laporan memastikan pelanggaran tidak dibiarkan. Sindiran tidak jelas dan mudah diabaikan.',
+  },
+  {
+    id: 'tkp-076',
+    category: 'TKP',
+    topic: 'Profesionalisme',
+    text: 'Atasan meminta Anda menandatangani berita acara pemeriksaan barang, padahal Anda belum memeriksa barangnya. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menandatanganinya, lalu memeriksa barang itu sendiri pada kesempatan berikutnya', score: 2 },
+      { key: 'B', text: 'Meminta waktu untuk memeriksa barangnya satu per satu sebelum menandatanganinya', score: 5 },
+      { key: 'C', text: 'Menandatanganinya dengan catatan bahwa pemeriksaan barang akan dilakukan menyusul', score: 3 },
+      { key: 'D', text: 'Menolak menandatanganinya dan menyarankan atasan menunjuk pemeriksa yang lain', score: 4 },
+      { key: 'E', text: 'Menandatanganinya karena tanggung jawabnya ada pada atasan yang memberi perintah', score: 1 },
+    ],
+    explanation:
+      'Tanda tangan menyatakan bahwa pemeriksaan benar-benar dilakukan. Memeriksa lebih dahulu menjaga kebenaran dokumen tanpa menghindari tugas.',
+  },
+  {
+    id: 'tkp-077',
+    category: 'TKP',
+    topic: 'Profesionalisme',
+    text: 'Anda sudah bertahun-tahun menangani tugas yang sama dan mulai merasa jenuh. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mengalihkan sebagian tugas kepada pegawai baru dengan alasan pembelajaran', score: 1 },
+      { key: 'B', text: 'Menyelesaikan tugas seperlunya saja sambil menunggu jadwal mutasi berikutnya', score: 2 },
+      { key: 'C', text: 'Mengambil cuti beberapa hari supaya dapat kembali bekerja dengan lebih segar', score: 3 },
+      { key: 'D', text: 'Mencari cara yang lebih baik untuk mengerjakannya dan menetapkan target baru', score: 5 },
+      { key: 'E', text: 'Membicarakannya dengan atasan dan meminta tambahan tugas yang berbeda', score: 4 },
+    ],
+    explanation:
+      'Semangat yang datang dari diri sendiri menghasilkan perbaikan pada tugas yang ada. Meminta tugas baru juga baik, tetapi bergantung pada keputusan orang lain.',
+  },
+  {
+    id: 'tkp-078',
+    category: 'TKP',
+    topic: 'Profesionalisme',
+    text: 'Sekolah mengabari bahwa anak Anda sakit, sementara ada tugas yang harus selesai sore ini. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Meminta izin atasan, menitipkan tugas kepada rekan dengan jelas, lalu pergi', score: 5 },
+      { key: 'B', text: 'Meminta anggota keluarga lain menjemput anak dan menyelesaikan tugas secepatnya', score: 4 },
+      { key: 'C', text: 'Langsung pergi ke sekolah dan mengabari atasan setelah semua urusan selesai', score: 1 },
+      { key: 'D', text: 'Menyelesaikan tugas lebih dahulu, kemudian baru menjemput anak pada sore hari', score: 2 },
+      { key: 'E', text: 'Meminta izin atasan dan berjanji menyelesaikan tugas itu pada keesokan paginya', score: 3 },
+    ],
+    explanation:
+      'Dengan izin dan penyerahan tugas yang jelas, kebutuhan keluarga terpenuhi dan pekerjaan tetap selesai hari itu. Berjanji menyelesaikannya besok berarti melewati tenggat.',
+  },
+  {
+    id: 'tkp-079',
+    category: 'TKP',
+    topic: 'Profesionalisme',
+    text: 'Uang perjalanan dinas yang Anda terima ternyata lebih besar daripada seharusnya karena salah hitung. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menyimpan kelebihannya secara terpisah dan mengembalikannya bila diminta', score: 3 },
+      { key: 'B', text: 'Menanyakan kepada bendahara apakah perhitungannya memang sudah benar', score: 4 },
+      { key: 'C', text: 'Melaporkannya kepada bendahara dan mengembalikan kelebihannya sesuai prosedur', score: 5 },
+      { key: 'D', text: 'Menerimanya karena kesalahan perhitungan adalah tanggung jawab bendahara', score: 1 },
+      { key: 'E', text: 'Menggunakannya untuk keperluan kantor supaya tetap bermanfaat bagi unit kerja', score: 2 },
+    ],
+    explanation:
+      'Kelebihan itu adalah uang negara, sehingga harus dilaporkan dan dikembalikan tanpa menunggu diminta. Sekadar bertanya belum menyatakan dengan jelas bahwa ada kelebihan.',
+  },
+  {
+    id: 'tkp-080',
+    category: 'TKP',
+    topic: 'Profesionalisme',
+    text: 'Pimpinan mengambil keputusan yang menurut Anda berisiko, walaupun tidak melanggar aturan. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menjalankannya sambil menceritakan keraguan Anda kepada rekan-rekan satu unit', score: 2 },
+      { key: 'B', text: 'Menjalankan keputusan itu tanpa berkomentar karena pimpinan lebih berpengalaman', score: 3 },
+      { key: 'C', text: 'Menyampaikan keberatan secara tertulis dan menunggu tanggapan dari pimpinan', score: 4 },
+      { key: 'D', text: 'Menunda pelaksanaannya supaya pimpinan menyadari sendiri bahwa ia keliru', score: 1 },
+      { key: 'E', text: 'Menyampaikan risikonya disertai data, lalu tetap menjalankan keputusannya', score: 5 },
+    ],
+    explanation:
+      'Memberi masukan berdasarkan data adalah tanggung jawab bawahan, dan menjalankan keputusan yang sah adalah bentuk loyalitas. Keduanya perlu dilakukan bersama.',
+  },
+  {
+    id: 'tkp-081',
+    category: 'TKP',
+    topic: 'Profesionalisme',
+    text: 'Anda menggantikan atasan yang cuti dua minggu, lalu muncul keputusan mendesak yang berada di luar wewenang Anda. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mengambil keputusan sendiri karena Anda sedang bertugas sebagai pengganti atasan', score: 1 },
+      { key: 'B', text: 'Menyiapkan bahan pertimbangan dan meminta keputusan pejabat yang berwenang', score: 5 },
+      { key: 'C', text: 'Meminta semua rekan bersama-sama menentukan keputusan melalui pemungutan suara', score: 2 },
+      { key: 'D', text: 'Menunda pembahasannya sampai atasan kembali bekerja dua minggu kemudian', score: 3 },
+      { key: 'E', text: 'Menghubungi atasan yang sedang cuti untuk meminta keputusannya melalui telepon', score: 4 },
+    ],
+    explanation:
+      'Keputusan harus diambil oleh pejabat yang berwenang agar sah, dan bahan yang lengkap mempercepatnya. Menelepon atasan yang cuti bisa membantu, tetapi bukan jalur utamanya.',
+  },
+  {
+    id: 'tkp-082',
+    category: 'TKP',
+    topic: 'Anti-Radikalisme',
+    text: 'Seorang rekan menolak hormat kepada bendera saat upacara karena paham yang baru diikutinya. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menyampaikan kejadian itu kepada atasan supaya ia segera mendapat pembinaan', score: 4 },
+      { key: 'B', text: 'Memotretnya dan menyebarkan foto itu di grup kantor supaya ia merasa malu', score: 1 },
+      { key: 'C', text: 'Tidak menanggapinya karena hal itu merupakan keyakinan pribadi yang bersangkutan', score: 2 },
+      { key: 'D', text: 'Mengajaknya berdialog secara pribadi dan melibatkan atasan bila diperlukan', score: 5 },
+      { key: 'E', text: 'Menasihatinya bahwa aparatur negara wajib mengikuti upacara dengan tertib', score: 3 },
+    ],
+    explanation:
+      'Dialog membantu memahami paham yang memengaruhinya, dan atasan dilibatkan bila ia memerlukan pembinaan. Mempermalukannya hanya membuatnya semakin tertutup.',
+  },
+  {
+    id: 'tkp-083',
+    category: 'TKP',
+    topic: 'Anti-Radikalisme',
+    text: 'Seseorang mengumpulkan donasi kemanusiaan di lingkungan Anda, tetapi penyelenggaranya tidak jelas. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Memeriksa izin penyelenggaranya dan menyarankan warga berdonasi lewat lembaga resmi', score: 5 },
+      { key: 'B', text: 'Menanyakan tujuan penggunaannya, lalu memberi sumbangan dalam jumlah yang kecil', score: 3 },
+      { key: 'C', text: 'Tidak memberi sumbangan dan mengingatkan keluarga Anda untuk berhati-hati juga', score: 4 },
+      { key: 'D', text: 'Memberi sumbangan dan ikut menyebarkan ajakannya supaya dana cepat terkumpul', score: 1 },
+      { key: 'E', text: 'Memberi sumbangan karena niat Anda baik, apa pun penggunaan uang itu nantinya', score: 2 },
+    ],
+    explanation:
+      'Donasi tanpa penyelenggara yang jelas dapat disalahgunakan, termasuk untuk mendanai kelompok ekstrem. Mengarahkan warga ke lembaga resmi melindungi lebih banyak orang.',
+  },
+  {
+    id: 'tkp-084',
+    category: 'TKP',
+    topic: 'Anti-Radikalisme',
+    text: 'Narasumber dalam sebuah kegiatan kantor menyampaikan materi yang merendahkan kelompok agama lain. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mendengarkan sampai selesai dan menganggapnya sebagai pendapat pribadi narasumber', score: 2 },
+      { key: 'B', text: 'Meninggalkan ruangan sebagai tanda bahwa Anda tidak menyetujui isi materinya', score: 3 },
+      { key: 'C', text: 'Meminta panitia menghentikan bagian itu dengan sopan dan meluruskan isinya', score: 5 },
+      { key: 'D', text: 'Menyampaikan keberatan kepada panitia setelah acara agar ia tidak diundang lagi', score: 4 },
+      { key: 'E', text: 'Merekam materinya dan menyebarkan potongannya supaya ramai dibicarakan orang', score: 1 },
+    ],
+    explanation:
+      'Ujaran yang merendahkan perlu dihentikan dan diluruskan saat itu juga agar peserta tidak menganggapnya wajar. Menyebarkan potongannya justru memperluas dampaknya.',
+  },
+  {
+    id: 'tkp-085',
+    category: 'TKP',
+    topic: 'Anti-Radikalisme',
+    text: 'Anda membina organisasi pemuda yang sebagian anggotanya mudah terprovokasi isu perbedaan suku dan agama. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mengeluarkan anggota yang mudah terprovokasi agar tidak memengaruhi anggota lain', score: 1 },
+      { key: 'B', text: 'Melarang semua pembicaraan mengenai suku dan agama selama kegiatan berlangsung', score: 2 },
+      { key: 'C', text: 'Menasihati anggota yang mudah terprovokasi secara pribadi satu demi satu', score: 3 },
+      { key: 'D', text: 'Mengundang narasumber untuk memberikan ceramah mengenai wawasan kebangsaan', score: 4 },
+      { key: 'E', text: 'Mengadakan diskusi dan kegiatan sosial bersama pemuda dari berbagai latar belakang', score: 5 },
+    ],
+    explanation:
+      'Berinteraksi langsung dengan orang yang berbeda paling ampuh mengurangi prasangka. Ceramah menambah pengetahuan, tetapi belum memberi pengalaman hidup bersama.',
+  },
+  {
+    id: 'tkp-086',
+    category: 'TKP',
+    topic: 'Anti-Radikalisme',
+    text: 'Anda mengetahui adik Anda bergabung dalam grup daring yang membenarkan kekerasan atas nama agama. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Memberinya bacaan serta ceramah dari tokoh agama yang mengajarkan perdamaian', score: 4 },
+      { key: 'B', text: 'Mengajaknya bicara, mendengar alasannya, dan mencari bantuan ahli bila perlu', score: 5 },
+      { key: 'C', text: 'Memutus hubungan dengannya agar Anda sebagai pegawai tidak ikut dicurigai', score: 1 },
+      { key: 'D', text: 'Menunggu sampai ia bosan karena melarangnya hanya akan menimbulkan pertengkaran', score: 2 },
+      { key: 'E', text: 'Memintanya keluar dari grup itu, kemudian memeriksa ponselnya secara berkala', score: 3 },
+    ],
+    explanation:
+      'Mendengarkan membuka jalan untuk mengetahui apa yang membuatnya tertarik, sehingga bantuan yang diberikan tepat. Menjauhinya membuatnya makin bergantung pada kelompok itu.',
+  },
+  {
+    id: 'tkp-087',
+    category: 'TKP',
+    topic: 'Anti-Radikalisme',
+    text: 'Warga mencurigai seorang penghuni kontrakan yang pendiam sebagai anggota kelompok teroris, padahal tidak ada bukti. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Mengingatkan warga supaya tidak menuduh tanpa mengambil langkah apa pun yang lain', score: 3 },
+      { key: 'B', text: 'Meminta ketua RT memeriksa identitasnya sesuai dengan aturan lapor diri setempat', score: 4 },
+      { key: 'C', text: 'Mendukung warga yang ingin mengusirnya demi menjaga keamanan lingkungan bersama', score: 1 },
+      { key: 'D', text: 'Mengajak warga tidak menuduh dan memastikan ia sudah lapor diri melalui ketua RT', score: 5 },
+      { key: 'E', text: 'Mengawasinya diam-diam dan membagikan hasil pengamatan Anda di grup percakapan warga', score: 2 },
+    ],
+    explanation:
+      'Kewaspadaan dijalankan melalui prosedur yang berlaku, bukan prasangka. Meredakan tuduhan sekaligus memastikan lapor diri menjaga keamanan dan hak orang tersebut.',
+  },
+  {
+    id: 'tkp-088',
+    category: 'TKP',
+    topic: 'Anti-Radikalisme',
+    text: 'Seorang rekan mengajak pegawai lain menolak pemilu karena menganggap demokrasi harus diganti dengan sistem lain. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menjelaskan bahwa pemilu diatur konstitusi dan melaporkan ajakan itu kepada atasan', score: 5 },
+      { key: 'B', text: 'Mendengarkan ajakannya tanpa memberikan tanggapan supaya hubungan tetap baik', score: 2 },
+      { key: 'C', text: 'Menolak ajakannya dengan halus, kemudian mengalihkan pembicaraan ke pekerjaan', score: 3 },
+      { key: 'D', text: 'Menolak ajakannya dan menjelaskan alasan Anda tetap akan menggunakan hak pilih', score: 4 },
+      { key: 'E', text: 'Mengikuti ajakannya karena memilih atau tidak memilih adalah hak setiap orang', score: 1 },
+    ],
+    explanation:
+      'Ajakan mengganti sistem yang diatur konstitusi bertentangan dengan kewajiban setia pada UUD 1945. Menolak untuk diri sendiri belum mencegah ajakan itu menyebar di kantor.',
+  },
+  {
+    id: 'tkp-089',
+    category: 'TKP',
+    topic: 'Anti-Radikalisme',
+    text: 'Di perpustakaan kantor, Anda menemukan buku yang mengajak pembaca mengganti Pancasila dengan ideologi lain. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Memotret isinya dan membagikannya di media sosial agar diketahui banyak orang', score: 1 },
+      { key: 'B', text: 'Mengembalikannya ke rak karena setiap orang bebas memilih bacaannya sendiri', score: 2 },
+      { key: 'C', text: 'Menyerahkannya kepada pengelola dan melaporkannya untuk ditindaklanjuti', score: 5 },
+      { key: 'D', text: 'Menyimpannya di laci Anda supaya tidak sempat dibaca oleh pegawai yang lain', score: 3 },
+      { key: 'E', text: 'Memberi tahu pengelola perpustakaan supaya buku itu tidak dipinjamkan lagi', score: 4 },
+    ],
+    explanation:
+      'Laporan resmi memungkinkan instansi menelusuri asal buku dan memeriksa koleksi lainnya. Sekadar tidak meminjamkannya belum menjawab bagaimana buku itu bisa masuk.',
+  },
+  {
+    id: 'tkp-090',
+    category: 'TKP',
+    topic: 'Anti-Radikalisme',
+    text: 'Seorang siswa magang di kantor Anda mengatakan bahwa Pancasila sudah tidak sesuai dengan zaman. Anda akan ....',
+    options: [
+      { key: 'A', text: 'Menjelaskan kepadanya sejarah dan fungsi Pancasila sebagai dasar negara', score: 4 },
+      { key: 'B', text: 'Memarahinya dan meminta sekolah menghentikan program magangnya di kantor Anda', score: 1 },
+      { key: 'C', text: 'Menganggapnya wajar karena ia masih muda dan akan memahaminya di kemudian hari', score: 2 },
+      { key: 'D', text: 'Memberinya tugas membuat rangkuman tentang Pancasila sebelum magangnya berakhir', score: 3 },
+      { key: 'E', text: 'Menanyakan alasannya dan berdiskusi dengan contoh penerapan sehari-hari', score: 5 },
+    ],
+    explanation:
+      'Diskusi dua arah dengan contoh nyata membuatnya memahami, bukan sekadar menghafal. Penjelasan sejarah tetap berguna, tetapi belum menjawab keraguannya.',
+  },
 ];

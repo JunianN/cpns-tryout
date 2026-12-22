@@ -26,11 +26,11 @@ Nilai ini ada di [`src/lib/config.ts`](src/lib/config.ts). Perbarui bila ada ket
 | --- | --- | --- |
 | TWK | 33 | Pancasila, UUD 1945, lembaga negara, sejarah, wawasan nusantara, bela negara, integritas, bahasa negara |
 | TIU | 42 | Sinonim, antonim, analogi, silogisme, penalaran analitis, deret, aritmetika, soal cerita, peluang |
-| TKP | 45 | Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, anti-radikalisme |
+| TKP | 90 | Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, anti-radikalisme |
 
 Semua soal ditulis sendiri dan dilengkapi pembahasan. Penyusunan sesi mendahulukan soal yang paling jarang
-muncul di riwayat, dan urutan pilihan A–E diacak di setiap sesi. Bank soal baru sedikit di atas kebutuhan satu
-simulasi, jadi sebagian besar soal tetap terulang di simulasi berikutnya.
+muncul di riwayat, dan urutan pilihan A–E diacak di setiap sesi. Soal TKP cukup untuk dua simulasi
+berturut-turut tanpa pengulangan, sedangkan sebagian besar soal TWK dan TIU masih terulang.
 
 ## Tech stack
 
@@ -80,7 +80,7 @@ Tambahkan objek ke file kategori yang sesuai di `src/data/questions/`. ID harus 
 
 `npm test` akan gagal bila ada ID ganda, kunci tidak valid, bobot TKP tidak lengkap, atau jumlah soal suatu kategori
 kurang dari komposisi SKD. Karena urutan pilihan diacak, jangan menyebut huruf pilihan di pembahasan (mis. "pilihan D");
-sebutkan isinya. Hindari juga opsi seperti "semua jawaban di atas benar".
+sebutkan isinya. Buat panjang pilihan setara, agar jawaban terbaik tidak bisa ditebak dari panjangnya. Hindari juga opsi seperti "semua jawaban di atas benar".
 
 ## Rencana pengembangan
 
