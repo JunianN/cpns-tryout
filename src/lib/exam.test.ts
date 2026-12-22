@@ -70,12 +70,14 @@ describe('penyusunan soal', () => {
     expect(new Set(second).size).toBe(35);
   });
 
-  it('dua simulasi berturut-turut memakai soal TKP yang sepenuhnya berbeda', () => {
-    const want = SKD.composition.TKP;
-    const first = pickQuestions(BY_CATEGORY.TKP, want, new Map()).map((q) => q.id);
-    const second = pickQuestions(BY_CATEGORY.TKP, want, countSeen([makeSession(first, {})])).map((q) => q.id);
-    expect(second.filter((id) => first.includes(id))).toEqual([]);
-    expect(second).toHaveLength(want);
+  it('dua simulasi berturut-turut tidak mengulang satu soal pun', () => {
+    for (const cat of ['TWK', 'TIU', 'TKP'] as const) {
+      const want = SKD.composition[cat];
+      const first = pickQuestions(BY_CATEGORY[cat], want, new Map()).map((q) => q.id);
+      const second = pickQuestions(BY_CATEGORY[cat], want, countSeen([makeSession(first, {})])).map((q) => q.id);
+      expect(second.filter((id) => first.includes(id)), cat).toEqual([]);
+      expect(second, cat).toHaveLength(want);
+    }
   });
 
   it('urutan pilihan mengikuti sesi; sesi lama memakai urutan asli', () => {

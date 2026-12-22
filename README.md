@@ -24,13 +24,13 @@ Nilai ini ada di [`src/lib/config.ts`](src/lib/config.ts). Perbarui bila ada ket
 
 | Tes | Jumlah | Cakupan |
 | --- | --- | --- |
-| TWK | 33 | Pancasila, UUD 1945, lembaga negara, sejarah, wawasan nusantara, bela negara, integritas, bahasa negara |
-| TIU | 42 | Sinonim, antonim, analogi, silogisme, penalaran analitis, deret, aritmetika, soal cerita, peluang |
+| TWK | 60 | Pancasila, UUD 1945, lembaga negara, peraturan perundang-undangan, sejarah, wawasan nusantara, bela negara, integritas, bahasa negara |
+| TIU | 70 | Sinonim, antonim, analogi, silogisme, penalaran analitis, deret, aritmetika, soal cerita, peluang |
 | TKP | 90 | Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, anti-radikalisme |
 
 Semua soal ditulis sendiri dan dilengkapi pembahasan. Penyusunan sesi mendahulukan soal yang paling jarang
-muncul di riwayat, dan urutan pilihan A–E diacak di setiap sesi. Soal TKP cukup untuk dua simulasi
-berturut-turut tanpa pengulangan, sedangkan sebagian besar soal TWK dan TIU masih terulang.
+muncul di riwayat, dan urutan pilihan A–E diacak di setiap sesi. Isinya dua kali kebutuhan SKD,
+jadi dua simulasi berturut-turut tidak mengulang soal.
 
 ## Tech stack
 
@@ -84,7 +84,7 @@ sebutkan isinya. Buat panjang pilihan setara, agar jawaban terbaik tidak bisa di
 
 ## Rencana pengembangan
 
-1. Perbanyak bank soal sampai sekitar 3× komposisi SKD agar setiap simulasi lebih bervariasi.
+1. Perbanyak bank soal dari 2× menjadi sekitar 3× komposisi SKD agar setiap simulasi lebih bervariasi.
 2. Soal bergambar (TIU figural): tambahkan field `image` pada `Question`.
 3. Statistik per topik gabungan dari seluruh riwayat (sekarang baru per sesi), dan latihan ulang soal yang salah.
 4. PWA/offline.
