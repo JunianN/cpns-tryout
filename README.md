@@ -7,7 +7,7 @@ Aplikasi web untuk latihan dan simulasi **Seleksi Kompetensi Dasar (SKD) CPNS**:
 - **Simulasi SKD** — 30 TWK + 35 TIU + 45 TKP, 100 menit, timer berjalan terus (tetap jalan walau halaman di-refresh), pembahasan setelah selesai.
 - **Latihan per materi** — pilih TWK/TIU/TKP dan jumlah soal; opsional *mode belajar* (pembahasan langsung muncul) dan timer.
 - **Navigasi soal ala CAT** — grid nomor soal, tandai *ragu-ragu*, hapus jawaban, pintasan keyboard (A–E, ← / →).
-- **Hasil & pembahasan** — nilai per tes vs passing grade, filter soal belum tepat / kosong / ragu-ragu, bobot setiap opsi TKP.
+- **Hasil & pembahasan** — nilai per tes vs passing grade, analisis per topik, filter soal belum tepat / kosong / ragu-ragu, bobot setiap opsi TKP.
 - **Riwayat** — 50 sesi terakhir tersimpan di `localStorage`, tanpa akun dan tanpa backend.
 
 ## Aturan penilaian
@@ -28,8 +28,9 @@ Nilai ini ada di [`src/lib/config.ts`](src/lib/config.ts). Perbarui bila ada ket
 | TIU | 42 | Sinonim, antonim, analogi, silogisme, penalaran analitis, deret, aritmetika, soal cerita, peluang |
 | TKP | 45 | Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, anti-radikalisme |
 
-Semua soal ditulis sendiri dan dilengkapi pembahasan. Karena jumlah TWK dan TIU melebihi komposisi SKD, setiap simulasi
-mengambil acak sebagian soal. Kunci jawaban TWK/TIU tersebar merata di A–E agar tidak bisa ditebak dari polanya.
+Semua soal ditulis sendiri dan dilengkapi pembahasan. Penyusunan sesi mendahulukan soal yang paling jarang
+muncul di riwayat, dan urutan pilihan A–E diacak di setiap sesi. Bank soal baru sedikit di atas kebutuhan satu
+simulasi, jadi sebagian besar soal tetap terulang di simulasi berikutnya.
 
 ## Tech stack
 
@@ -66,7 +67,7 @@ src/
 │   ├── exam.ts       # membuat sesi, penilaian, format waktu
 │   ├── questions.ts  # indeks bank soal
 │   └── storage.ts    # persistensi localStorage
-├── components/       # Layout, Modal, OptionList, CategoryBadge
+├── components/       # Layout, Modal, OptionList, TopicBreakdown, CategoryBadge
 └── pages/            # Home, Exam, Result, History
 ```
 
@@ -78,13 +79,14 @@ Tambahkan objek ke file kategori yang sesuai di `src/data/questions/`. ID harus 
 - **TKP**: beri setiap opsi `score` 1–5, masing-masing tepat satu kali.
 
 `npm test` akan gagal bila ada ID ganda, kunci tidak valid, bobot TKP tidak lengkap, atau jumlah soal suatu kategori
-kurang dari komposisi SKD. Saat menambah soal TWK/TIU, variasikan posisi kunci jawaban.
+kurang dari komposisi SKD. Karena urutan pilihan diacak, jangan menyebut huruf pilihan di pembahasan (mis. "pilihan D");
+sebutkan isinya. Hindari juga opsi seperti "semua jawaban di atas benar".
 
 ## Rencana pengembangan
 
 1. Perbanyak bank soal sampai sekitar 3× komposisi SKD agar setiap simulasi lebih bervariasi.
 2. Soal bergambar (TIU figural): tambahkan field `image` pada `Question`.
-3. Statistik per sub-materi, untuk melihat topik yang paling sering salah.
+3. Statistik per topik gabungan dari seluruh riwayat (sekarang baru per sesi), dan latihan ulang soal yang salah.
 4. PWA/offline.
 5. Backend (mis. Supabase) untuk akun, sinkronisasi riwayat, panel admin soal, dan leaderboard.
 

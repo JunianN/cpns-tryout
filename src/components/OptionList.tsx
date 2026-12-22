@@ -1,20 +1,23 @@
+import { OPTION_KEYS, orderedOptions } from '../lib/exam';
 import type { OptionKey, Question } from '../types';
 
 interface OptionListProps {
   question: Question;
+  /** Urutan tampil pilihan (key asli). Huruf di layar mengikuti posisi, bukan key asli. */
+  order?: OptionKey[];
   selected?: OptionKey;
   /** Tampilkan kunci jawaban / bobot nilai TKP. */
   reveal?: boolean;
   onSelect?: (key: OptionKey) => void;
 }
 
-export default function OptionList({ question, selected, reveal = false, onSelect }: OptionListProps) {
+export default function OptionList({ question, order, selected, reveal = false, onSelect }: OptionListProps) {
   const isTkp = question.category === 'TKP';
   const interactive = !!onSelect && !reveal;
 
   return (
     <ul className="space-y-2.5" role="radiogroup">
-      {question.options.map((opt) => {
+      {orderedOptions(question, order).map((opt, i) => {
         const isSelected = selected === opt.key;
         const isKey = !isTkp && question.answer === opt.key;
         const isBestTkp = isTkp && opt.score === 5;
@@ -39,7 +42,7 @@ export default function OptionList({ question, selected, reveal = false, onSelec
             <span
               className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-semibold ${keyTone}`}
             >
-              {opt.key}
+              {OPTION_KEYS[i]}
             </span>
             <span className="flex-1 pt-1 text-left leading-relaxed">{opt.text}</span>
             {reveal && isTkp && (

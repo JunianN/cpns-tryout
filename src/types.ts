@@ -36,6 +36,11 @@ export interface Session {
   id: string;
   config: SessionConfig;
   questionIds: string[];
+  /**
+   * Urutan tampil pilihan per soal, berisi key asli dari bank soal. Sesi lama tidak punya field ini.
+   * `answers` selalu menyimpan key asli, bukan huruf yang tampil di layar.
+   */
+  optionOrder?: Record<string, OptionKey[]>;
   answers: Partial<Record<string, OptionKey>>;
   flagged: string[];
   current: number;
@@ -54,6 +59,15 @@ export interface CategoryResult {
   /** true jika passing grade diskalakan karena jumlah soal tidak standar. */
   scaled: boolean;
   passed: boolean;
+}
+
+export interface TopicResult {
+  category: Category;
+  topic: string;
+  total: number;
+  correct: number;
+  score: number;
+  maxScore: number;
 }
 
 export interface SessionResult {

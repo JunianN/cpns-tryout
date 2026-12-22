@@ -95,7 +95,7 @@ export const twk: Question[] = [
     ],
     answer: 'B',
     explanation:
-      'Pasal 24C ayat (1): MK berwenang menguji UU terhadap UUD, memutus sengketa kewenangan lembaga negara, memutus pembubaran partai politik, dan memutus perselisihan hasil pemilu. Pilihan A dan E adalah kewenangan MA, C kewenangan Komisi Yudisial, D kewenangan BPK.',
+      'Pasal 24C ayat (1): MK berwenang menguji UU terhadap UUD, memutus sengketa kewenangan lembaga negara, memutus pembubaran partai politik, dan memutus perselisihan hasil pemilu. Menguji peraturan di bawah undang-undang dan mengadili kasasi adalah kewenangan MA, mengusulkan pengangkatan hakim agung kewenangan Komisi Yudisial, dan memeriksa keuangan negara kewenangan BPK.',
   },
   {
     id: 'twk-007',
@@ -447,7 +447,7 @@ export const twk: Question[] = [
     ],
     answer: 'A',
     explanation:
-      'UU 24/2009 mengatur bendera, bahasa, lambang negara, dan lagu kebangsaan. UU 12/2011 tentang pembentukan peraturan perundang-undangan, UU 5/2014 tentang ASN, UU 20/2003 tentang Sisdiknas, dan UU 23/2014 tentang pemerintahan daerah.',
+      'UU 24/2009 mengatur bendera, bahasa, lambang negara, dan lagu kebangsaan. UU 12/2011 tentang pembentukan peraturan perundang-undangan, UU 5/2014 tentang ASN (sudah diganti UU 20/2023), UU 20/2003 tentang Sisdiknas, dan UU 23/2014 tentang pemerintahan daerah.',
   },
   {
     id: 'twk-029',

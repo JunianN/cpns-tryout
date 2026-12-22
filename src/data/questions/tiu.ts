@@ -15,7 +15,7 @@ export const tiu: Question[] = [
     ],
     answer: 'B',
     explanation:
-      'Hubungannya adalah profesi dan tempat ia bekerja. Guru bekerja di sekolah. Pilihan lain menunjukkan profesi–alat (A, E), profesi–kendaraan yang dioperasikan (C), atau profesi–hasil karya (D).',
+      'Hubungannya adalah profesi dan tempat ia bekerja. Guru bekerja di sekolah. Pilihan lain menunjukkan profesi–alat (petani–cangkul, hakim–palu), profesi–kendaraan yang dioperasikan (pilot–pesawat), atau profesi–hasil karya (penulis–buku).',
   },
   {
     id: 'tiu-002',
@@ -78,7 +78,7 @@ export const tiu: Question[] = [
     ],
     answer: 'C',
     explanation:
-      'Lulus SKD → ikut SKB, sehingga kontraposisinya: tidak ikut SKB → tidak lulus SKD. Karena sebagian peserta tidak ikut SKB, sebagian peserta tidak lulus SKD. Pilihan D keliru karena merupakan konvers yang belum tentu benar.',
+      'Lulus SKD → ikut SKB, sehingga kontraposisinya: tidak ikut SKB → tidak lulus SKD. Karena sebagian peserta tidak ikut SKB, sebagian peserta tidak lulus SKD. "Semua peserta yang mengikuti SKB lulus SKD" keliru karena merupakan konvers yang belum tentu benar.',
   },
   {
     id: 'tiu-006',
@@ -295,7 +295,7 @@ export const tiu: Question[] = [
     ],
     answer: 'E',
     explanation:
-      'Hubungannya profesi dan alat kerjanya. Pilihan lain menunjukkan profesi–orang yang dilayani (A, D), profesi–tempat (B), atau profesi–hasil karya (C).',
+      'Hubungannya profesi dan alat kerjanya. Pilihan lain menunjukkan profesi–orang yang dilayani (guru–murid, dokter–pasien), profesi–tempat (petani–sawah), atau profesi–hasil karya (penyanyi–lagu).',
   },
   {
     id: 'tiu-020',
@@ -373,7 +373,7 @@ export const tiu: Question[] = [
     ],
     answer: 'B',
     explanation:
-      'ASN yang sarjana hukum pasti memahami peraturan, sehingga sebagian ASN memahami peraturan. Pilihan E tidak dapat disimpulkan karena premis tidak membahas ASN yang bukan sarjana hukum.',
+      'ASN yang sarjana hukum pasti memahami peraturan, sehingga sebagian ASN memahami peraturan. Tentang ASN yang bukan sarjana hukum tidak dapat disimpulkan apa pun karena premis tidak membahasnya.',
   },
   {
     id: 'tiu-025',

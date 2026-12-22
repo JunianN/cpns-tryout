@@ -4,12 +4,10 @@ import CategoryBadge from '../components/CategoryBadge';
 import Modal from '../components/Modal';
 import OptionList from '../components/OptionList';
 import { CATEGORY_ORDER } from '../lib/config';
-import { formatDuration, questionScore } from '../lib/exam';
+import { finishTime, formatDuration, OPTION_KEYS, orderedOptions, questionScore } from '../lib/exam';
 import { getQuestion } from '../lib/questions';
 import { getSession, saveSession, setActiveSessionId } from '../lib/storage';
 import type { OptionKey, Question, Session } from '../types';
-
-const KEYS: OptionKey[] = ['A', 'B', 'C', 'D', 'E'];
 
 function useNow(intervalMs = 1000) {
   const [now, setNow] = useState(() => Date.now());
@@ -48,7 +46,7 @@ export default function Exam() {
   const finish = useCallback(() => {
     const current = sessionRef.current;
     if (!current) return;
-    if (!current.finishedAt) saveSession({ ...current, finishedAt: Date.now() });
+    if (!current.finishedAt) saveSession({ ...current, finishedAt: finishTime(current, Date.now()) });
     setActiveSessionId(null);
     navigate(`/hasil/${current.id}`, { replace: true });
   }, [navigate]);
@@ -65,6 +63,7 @@ export default function Exam() {
   const current = session?.current ?? 0;
   const question = questions[current];
   const selected = question ? session?.answers[question.id] : undefined;
+  const order = question ? session?.optionOrder?.[question.id] : undefined;
   const studyMode = session?.config.studyMode ?? false;
   const revealed = studyMode && !!selected;
 
@@ -102,19 +101,19 @@ export default function Exam() {
       return { ...s, flagged };
     });
 
-  // Pintasan keyboard: A–E memilih jawaban, ←/→ berpindah soal.
+  // Pintasan keyboard: A–E memilih jawaban sesuai huruf di layar, ←/→ berpindah soal.
   useEffect(() => {
-    if (confirmOpen) return;
+    if (confirmOpen || !question) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const k = e.key.toUpperCase();
-      if ((KEYS as string[]).includes(k)) select(k as OptionKey);
+      const option = orderedOptions(question, order)[(OPTION_KEYS as string[]).indexOf(e.key.toUpperCase())];
+      if (option) select(option.key);
       else if (e.key === 'ArrowRight') goTo(current + 1);
       else if (e.key === 'ArrowLeft') goTo(current - 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [confirmOpen, select, goTo, current]);
+  }, [confirmOpen, select, goTo, current, question, order]);
 
   if (!session) return <Navigate to="/" replace />;
   if (session.finishedAt) return <Navigate to={`/hasil/${session.id}`} replace />;
@@ -124,6 +123,7 @@ export default function Exam() {
   const flaggedCount = session.flagged.length;
   const blankCount = questions.length - answeredCount;
   const isFlagged = session.flagged.includes(question.id);
+  const answerLabel = OPTION_KEYS[orderedOptions(question, order).findIndex((o) => o.key === question.answer)];
   const isLast = current === questions.length - 1;
   const lowTime = remainingSec !== null && remainingSec <= 300;
 
@@ -229,6 +229,7 @@ export default function Exam() {
             <OptionList
               key={question.id}
               question={question}
+              order={order}
               selected={selected}
               reveal={revealed}
               onSelect={select}
@@ -242,7 +243,7 @@ export default function Exam() {
                   ? `Nilai jawabanmu: ${questionScore(question, selected)} dari 5`
                   : selected === question.answer
                     ? 'Jawabanmu benar'
-                    : `Kurang tepat. Jawaban benar: ${question.answer}`}
+                    : `Kurang tepat. Jawaban benar: ${answerLabel}`}
               </p>
               <p className="leading-relaxed">{question.explanation}</p>
             </div>

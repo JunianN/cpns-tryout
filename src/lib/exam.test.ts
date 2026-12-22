@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_QUESTIONS, BY_CATEGORY } from './questions';
-import { formatDuration, questionScore, scoreSession } from './exam';
+import {
+  countSeen,
+  finishTime,
+  formatDuration,
+  orderedOptions,
+  pickQuestions,
+  questionScore,
+  scoreSession,
+  scoreTopics,
+} from './exam';
 import { SKD, scaledDurationSec } from './config';
 import type { Session } from '../types';
 
@@ -41,6 +50,31 @@ describe('bank soal', () => {
       }
     }
   });
+
+  it('pembahasan tidak menyebut huruf pilihan, karena urutan pilihan diacak', () => {
+    const letterRef = /\b(pilihan|opsi|jawaban)\s+[A-E]\b|\([A-E](,\s*[A-E])*\)/i;
+    for (const q of ALL_QUESTIONS) expect(q.explanation, q.id).not.toMatch(letterRef);
+  });
+});
+
+describe('penyusunan soal', () => {
+  const pool = BY_CATEGORY.TIU;
+
+  it('mendahulukan soal yang belum pernah muncul', () => {
+    const first = pickQuestions(pool, 35, new Map());
+    const seen = countSeen([makeSession(first.map((q) => q.id), {})]);
+    const second = pickQuestions(pool, 35, seen).map((q) => q.id);
+    const unseen = pool.filter((q) => !seen.has(q.id));
+    expect(unseen).toHaveLength(pool.length - 35);
+    for (const q of unseen) expect(second).toContain(q.id);
+    expect(new Set(second).size).toBe(35);
+  });
+
+  it('urutan pilihan mengikuti sesi; sesi lama memakai urutan asli', () => {
+    const q = pool[0];
+    expect(orderedOptions(q, ['C', 'A', 'E', 'B', 'D']).map((o) => o.key)).toEqual(['C', 'A', 'E', 'B', 'D']);
+    expect(orderedOptions(q)).toEqual(q.options);
+  });
 });
 
 describe('penilaian', () => {
@@ -67,6 +101,25 @@ describe('penilaian', () => {
     expect(c.passingGrade).toBe(Math.ceil((SKD.passingGrade.TWK * 5) / 150));
     expect(c.passed).toBe(true);
     expect(r.durationUsedSec).toBe(120);
+  });
+
+  it('waktu pengerjaan tidak melebihi batas walau sesi baru dibuka lagi besoknya', () => {
+    const s = { ...makeSession([twk.id], {}), finishedAt: 86_400_000 };
+    expect(finishTime(s, 86_400_000)).toBe(600_000);
+    expect(scoreSession(s).durationUsedSec).toBe(600);
+    const noLimit = { ...s, config: { ...s.config, durationSec: null } };
+    expect(finishTime(noLimit, 86_400_000)).toBe(86_400_000);
+  });
+
+  it('nilai per topik dijumlahkan benar dan diurutkan dari yang terlemah', () => {
+    const qs = [...BY_CATEGORY.TWK, ...BY_CATEGORY.TKP];
+    const silogisme = BY_CATEGORY.TIU.filter((q) => q.topic === 'Silogisme');
+    const ids = [...qs, ...silogisme].map((q) => q.id);
+    const s = makeSession(ids, { [silogisme[0].id]: silogisme[0].answer, [silogisme[1].id]: silogisme[1].answer });
+    const topics = scoreTopics(s);
+    expect(topics.find((t) => t.topic === 'Silogisme')).toMatchObject({ total: silogisme.length, correct: 2, score: 10 });
+    expect(topics.at(-1)?.topic).toBe('Silogisme');
+    expect(topics.reduce((n, t) => n + t.total, 0)).toBe(ids.length);
   });
 });
 

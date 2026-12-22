@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import CategoryBadge from '../components/CategoryBadge';
 import OptionList from '../components/OptionList';
+import TopicBreakdown from '../components/TopicBreakdown';
 import { CATEGORY_INFO } from '../lib/config';
 import { formatDate, formatDuration, isCorrect, questionScore, scoreSession, startSession } from '../lib/exam';
 import { getQuestion } from '../lib/questions';
@@ -137,6 +138,8 @@ export default function Result() {
         </div>
       </section>
 
+      <TopicBreakdown session={session} />
+
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold text-slate-900">Pembahasan</h2>
@@ -174,7 +177,7 @@ export default function Result() {
                 </div>
                 <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-900">{q.text}</p>
                 <div className="mt-4">
-                  <OptionList question={q} selected={answer} reveal />
+                  <OptionList question={q} order={session.optionOrder?.[q.id]} selected={answer} reveal />
                 </div>
                 <div className="mt-4 rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
                   <span className="font-semibold text-slate-900">Pembahasan: </span>

@@ -1,7 +1,18 @@
-import type { CategoryResult, OptionKey, Question, Session, SessionConfig, SessionResult } from '../types';
+import type {
+  CategoryResult,
+  Option,
+  OptionKey,
+  Question,
+  Session,
+  SessionConfig,
+  SessionResult,
+  TopicResult,
+} from '../types';
 import { CATEGORY_ORDER, SKD } from './config';
 import { BY_CATEGORY, getQuestion } from './questions';
-import { deleteSession, getActiveSession, saveSession, setActiveSessionId } from './storage';
+import { deleteSession, getActiveSession, getFinishedSessions, saveSession, setActiveSessionId } from './storage';
+
+export const OPTION_KEYS: OptionKey[] = ['A', 'B', 'C', 'D', 'E'];
 
 export function shuffle<T>(items: T[]): T[] {
   const a = [...items];
@@ -18,21 +29,43 @@ function newId(): string {
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+/** Berapa kali tiap soal sudah muncul di sesi-sesi yang diberikan. */
+export function countSeen(sessions: Session[]): Map<string, number> {
+  const seen = new Map<string, number>();
+  for (const s of sessions) for (const id of s.questionIds) seen.set(id, (seen.get(id) ?? 0) + 1);
+  return seen;
+}
+
+/** Mengambil `want` soal secara acak, mendahulukan yang paling jarang muncul. */
+export function pickQuestions(pool: Question[], want: number, seen: Map<string, number>): Question[] {
+  const leastSeen = shuffle(pool)
+    .sort((a, b) => (seen.get(a.id) ?? 0) - (seen.get(b.id) ?? 0))
+    .slice(0, want);
+  // Diacak lagi agar soal yang jarang muncul tidak selalu berada di awal.
+  return shuffle(leastSeen);
+}
+
+/** Pilihan jawaban sesuai urutan tampil di sesi ini. Huruf A–E di layar mengikuti posisinya. */
+export function orderedOptions(q: Question, order?: OptionKey[]): Option[] {
+  if (!order) return q.options;
+  const options = order.map((key) => q.options.find((o) => o.key === key)).filter((o): o is Option => !!o);
+  return options.length === q.options.length ? options : q.options;
+}
+
 /** Membuat sesi baru, menyimpannya, dan menjadikannya sesi aktif. Sesi aktif lama dibuang. */
 export function startSession(config: SessionConfig): Session {
   const previous = getActiveSession();
   if (previous) deleteSession(previous.id);
 
   // Urutan seperti CAT: dikelompokkan TWK → TIU → TKP, soal diacak di dalam kelompoknya.
-  const questionIds = CATEGORY_ORDER.flatMap((cat) => {
-    const want = config.counts[cat] ?? 0;
-    return shuffle(BY_CATEGORY[cat]).slice(0, want).map((q) => q.id);
-  });
+  const seen = countSeen(getFinishedSessions());
+  const questions = CATEGORY_ORDER.flatMap((cat) => pickQuestions(BY_CATEGORY[cat], config.counts[cat] ?? 0, seen));
 
   const session: Session = {
     id: newId(),
     config,
-    questionIds,
+    questionIds: questions.map((q) => q.id),
+    optionOrder: Object.fromEntries(questions.map((q) => [q.id, shuffle(q.options.map((o) => o.key))])),
     answers: {},
     flagged: [],
     current: 0,
@@ -53,6 +86,29 @@ export function isCorrect(q: Question, answer: OptionKey | undefined): boolean {
   if (!answer) return false;
   if (q.category === 'TKP') return questionScore(q, answer) === SKD.pointsPerQuestion;
   return answer === q.answer;
+}
+
+/** Waktu selesai sesi: tidak pernah melewati batas waktu, walau halaman baru dibuka lagi jauh setelahnya. */
+export function finishTime(session: Session, now: number): number {
+  const { durationSec } = session.config;
+  return durationSec === null ? now : Math.min(now, session.startedAt + durationSec * 1000);
+}
+
+/** Nilai per topik, dari yang persentasenya paling rendah. */
+export function scoreTopics(session: Session): TopicResult[] {
+  const topics = new Map<string, TopicResult>();
+  for (const id of session.questionIds) {
+    const q = getQuestion(id);
+    if (!q) continue;
+    const key = `${q.category}|${q.topic}`;
+    const t = topics.get(key) ?? { category: q.category, topic: q.topic, total: 0, correct: 0, score: 0, maxScore: 0 };
+    t.total += 1;
+    t.correct += isCorrect(q, session.answers[id]) ? 1 : 0;
+    t.score += questionScore(q, session.answers[id]);
+    t.maxScore += SKD.pointsPerQuestion;
+    topics.set(key, t);
+  }
+  return [...topics.values()].sort((a, b) => a.score / a.maxScore - b.score / b.maxScore || b.total - a.total);
 }
 
 export function scoreSession(session: Session): SessionResult {
@@ -84,7 +140,7 @@ export function scoreSession(session: Session): SessionResult {
     };
   }).filter((c): c is CategoryResult => c !== null);
 
-  const end = session.finishedAt ?? Date.now();
+  const end = finishTime(session, session.finishedAt ?? Date.now());
   return {
     totalScore: categories.reduce((s, c) => s + c.score, 0),
     maxScore: categories.reduce((s, c) => s + c.maxScore, 0),
