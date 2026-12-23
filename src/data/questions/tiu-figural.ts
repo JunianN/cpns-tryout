@@ -46,6 +46,13 @@ const analogi = (no: number, cells: Figure[], options: Figure[], answer: OptionK
     cells,
   });
 
+/** Matriks 3 × 3: `cells` berisi delapan gambar, dibaca per baris; kotak kanan bawah adalah yang dicari. */
+const matriks = (no: number, cells: Figure[], options: Figure[], answer: OptionKey, explanation: string) =>
+  build(no, 'Penalaran Matriks', 'Gambar yang tepat untuk mengisi tanda tanya pada matriks berikut adalah ....', options, answer, explanation, {
+    layout: 'matriks',
+    cells,
+  });
+
 const berbeda = (no: number, options: Figure[], answer: OptionKey, explanation: string) =>
   build(no, 'Figural Ketidaksamaan', 'Empat dari lima gambar berikut memiliki aturan yang sama. Gambar yang berbeda adalah ....', options, answer, explanation);
 
@@ -109,11 +116,12 @@ const ell = (rot: number, flip = false, solid = false): Figure => [poly('hurufL'
 /** Bentuk berisi beberapa titik di bagian tengahnya. */
 const filledWith = (name: PolygonName, dots: number): Figure => {
   const cy = name === 'segitiga' ? 58 : 50;
+  const spread = dots === 1 ? 0 : 13;
   return [
     poly(name, { r: 42, y: cy }),
     ...Array.from({ length: dots }, (_, i): Shape => {
       const a = ((-90 + (i * 360) / dots) * Math.PI) / 180;
-      return { kind: 'lingkaran', x: 50 + 13 * Math.cos(a), y: cy + 13 * Math.sin(a), r: 4, solid: true };
+      return { kind: 'lingkaran', x: 50 + spread * Math.cos(a), y: cy + spread * Math.sin(a), r: 4, solid: true };
     }),
   ];
 };
@@ -121,6 +129,13 @@ const filledWith = (name: PolygonName, dots: number): Figure => {
 const TRIO: [number, number][] = [[50, 27], [27, 70], [73, 70]];
 const trio = (make: (extra: Extra) => Shape, r: number, ...black: number[]): Figure =>
   TRIO.map(([x, y], i) => make({ x, y, r, solid: black.includes(i) }));
+
+// --- Matriks ---
+
+const innerSquare = poly('persegi', { r: 26 });
+const triangle = (solid = false): Figure => [poly('segitiga', { y: 56, solid })];
+const square = (solid = false): Figure => [poly('persegi', { r: 42, solid })];
+const disc = (solid = false): Figure => [circle({ solid })];
 
 export const tiuFigural: Question[] = [
   serial(
@@ -240,5 +255,48 @@ export const tiuFigural: Question[] = [
     ],
     'C',
     'Pada empat gambar hanya ada satu bentuk hitam. Gambar dengan segi enam memiliki dua bentuk hitam.',
+  ),
+  matriks(
+    99,
+    [
+      filledWith('persegi', 1), filledWith('persegi', 2), filledWith('persegi', 3),
+      filledWith('segitiga', 1), filledWith('segitiga', 2), filledWith('segitiga', 3),
+      filledWith('segienam', 1), filledWith('segienam', 2),
+    ],
+    [filledWith('segienam', 2), filledWith('segitiga', 3), filledWith('segienam', 4), filledWith('persegi', 3), filledWith('segienam', 3)],
+    'E',
+    'Bentuk luar sama di setiap baris, dan jumlah titik bertambah satu dari kiri ke kanan. Baris ketiga berisi segi enam, dan kolom ketiga selalu berisi tiga titik.',
+  ),
+  matriks(
+    100,
+    [triangle(true), square(), disc(), square(), disc(true), triangle(), disc(), triangle()],
+    [square(), square(true), triangle(true), disc(true), disc()],
+    'B',
+    'Setiap baris dan kolom memuat segitiga, persegi, dan lingkaran masing-masing satu kali, dan tepat satu di antaranya hitam. Baris ketiga belum memiliki persegi dan belum memiliki bentuk hitam, jadi jawabannya persegi hitam.',
+  ),
+  matriks(
+    101,
+    [arrow(0), arrow(90), arrow(180), arrow(45), arrow(135), arrow(225), arrow(90), arrow(180)],
+    [arrow(315), arrow(0), arrow(225), arrow(270), arrow(90)],
+    'D',
+    'Dari kiri ke kanan panah berputar 90° searah jarum jam, dan dari atas ke bawah berputar 45° searah jarum jam. Panah di kotak terakhir menghadap ke kiri.',
+  ),
+  matriks(
+    102,
+    [rays(0, 2), rays(2, 5), rays(0, 5), rays(1, 3), rays(3, 6, 7), rays(1, 6, 7), rays(0, 1, 3), rays(1, 3, 6)],
+    [rays(0, 6), rays(0, 1, 3, 6), rays(1, 3), rays(0, 3), rays(1, 6)],
+    'A',
+    'Gambar ketiga di setiap baris adalah gabungan dua gambar sebelumnya, tetapi garis yang ada di keduanya dihapus. Di baris ketiga, garis ke kanan atas dan ke kanan bawah ada di kedua gambar, jadi yang tersisa garis ke atas dan ke kiri.',
+  ),
+  matriks(
+    103,
+    [
+      corner(0, innerTri), corner(1, innerCircle), corner(2, innerSquare),
+      corner(1, innerTri), corner(2, innerCircle), corner(3, innerSquare),
+      corner(2, innerTri), corner(3, innerCircle),
+    ],
+    [corner(1, innerSquare), corner(0, innerCircle), corner(0, innerSquare), corner(2, innerSquare), corner(0, innerTri)],
+    'C',
+    'Bentuk di tengah sama di setiap kolom, jadi kolom ketiga berisi persegi. Titik berpindah satu sudut searah jarum jam dari kiri ke kanan: di baris ketiga dari kanan bawah ke kiri bawah, lalu ke kiri atas.',
   ),
 ];

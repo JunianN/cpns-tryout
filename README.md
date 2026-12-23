@@ -18,14 +18,15 @@ Aplikasi web untuk latihan dan simulasi **Seleksi Kompetensi Dasar (SKD) CPNS**:
 | TIU | 35 | Benar 5, salah/kosong 0 | 175 | 80 |
 | TKP | 45 | Setiap opsi bernilai 1–5 | 225 | 166 |
 
-Nilai ini ada di [`src/lib/config.ts`](src/lib/config.ts). Perbarui bila ada ketentuan baru dari KemenPANRB.
+Angka ini mengikuti [KepmenPANRB 674/2026](https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf) untuk formasi umum
+dan disimpan di [`src/lib/config.ts`](src/lib/config.ts). Perbarui bila ada ketentuan baru dari KemenPANRB.
 
 ## Bank soal
 
 | Tes | Jumlah | Cakupan |
 | --- | --- | --- |
 | TWK | 60 | Pancasila, UUD 1945, lembaga negara, peraturan perundang-undangan, sejarah, wawasan nusantara, bela negara, integritas, bahasa negara |
-| TIU | 85 | Sinonim, antonim, analogi, silogisme, penalaran analitis, deret, aritmetika, soal cerita, peluang, figural (serial, analogi, ketidaksamaan) |
+| TIU | 103 | Silogisme, penalaran induktif, penalaran analitis, deret, aritmetika, soal cerita, peluang, figural (serial, analogi, matriks), dan 25 soal di luar kisi-kisi 2026 |
 | TKP | 90 | Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, anti-radikalisme |
 
 Semua soal ditulis sendiri dan dilengkapi pembahasan.
@@ -38,8 +39,11 @@ Setiap simulasi memakai porsi materi yang tetap:
 | TIU | Verbal 14, numerik 14, figural 7 |
 | TKP | 7–8 soal untuk masing-masing dari 6 aspek, bergantian antarsimulasi |
 
-BKN tidak mengumumkan rincian per submateri, jadi porsi ini pilihan proyek ini dan bisa diubah lewat `TOPIC_GROUPS` di
+KepmenPANRB hanya menyebut materinya, bukan jumlah soal per submateri, jadi porsi ini pilihan proyek ini dan bisa diubah lewat `TOPIC_GROUPS` di
 [`src/lib/config.ts`](src/lib/config.ts). Latihan per materi memakai perbandingan yang sama.
+
+Sinonim, antonim, analogi verbal, pengelompokan kata, dan figural ketidaksamaan (25 soal) tidak tercantum di kisi-kisi
+2026. Soal-soal itu tidak pernah masuk simulasi, tetapi bisa disertakan di latihan TIU lewat kotak centang.
 
 Di dalam tiap kelompok, soal yang paling jarang muncul di riwayat didahulukan, dan urutan pilihan A–E diacak di setiap
 sesi. Isi tiap kelompok setidaknya dua kali porsinya, jadi dua simulasi berturut-turut tidak mengulang soal.
@@ -87,11 +91,11 @@ src/
 ## Menambah soal
 
 Tambahkan objek ke file kategori yang sesuai di `src/data/questions/`. ID harus unik, dan
-`topic` harus terdaftar di `TOPIC_GROUPS` (`src/lib/config.ts`).
+`topic` harus terdaftar di `TOPIC_GROUPS` (`src/lib/config.ts`), di `topics` atau `extraTopics` bila di luar kisi-kisi.
 
 - **TWK/TIU**: isi `answer` dengan kunci (`'A'`–`'E'`).
 - **TKP**: beri setiap opsi `score` 1–5, masing-masing tepat satu kali.
-- **TIU figural**: tambahkan di `tiu-figural.ts` dengan fungsi `serial`, `analogi`, atau `berbeda`. Gambar disusun dari data
+- **TIU figural**: tambahkan di `tiu-figural.ts` dengan fungsi `serial`, `analogi`, `matriks`, atau `berbeda`. Gambar disusun dari data
   bentuk dan dirender sebagai SVG, jadi tidak perlu file gambar.
 
 `npm test` akan gagal bila ada ID ganda, kunci tidak valid, bobot TKP tidak lengkap, topik belum terdaftar, atau isi

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_QUESTIONS, BY_CATEGORY } from './questions';
+import { ALL_QUESTIONS, BY_CATEGORY, questionPool } from './questions';
 import {
   countSeen,
   finishTime,
@@ -35,7 +35,7 @@ describe('bank soal', () => {
 
   it('jumlah soal tiap kategori minimal memenuhi komposisi SKD', () => {
     for (const cat of ['TWK', 'TIU', 'TKP'] as const) {
-      expect(BY_CATEGORY[cat].length, cat).toBeGreaterThanOrEqual(SKD.composition[cat]);
+      expect(questionPool(cat).length, cat).toBeGreaterThanOrEqual(SKD.composition[cat]);
       expect(BY_CATEGORY[cat].every((q) => q.category === cat), cat).toBe(true);
     }
   });
@@ -85,7 +85,8 @@ describe('porsi materi', () => {
 
   it('setiap topik masuk tepat satu kelompok, dan jumlahnya sesuai komposisi SKD', () => {
     for (const q of ALL_QUESTIONS) {
-      expect(TOPIC_GROUPS[q.category].filter((g) => g.topics.includes(q.topic)), `${q.id} ${q.topic}`).toHaveLength(1);
+      const homes = TOPIC_GROUPS[q.category].flatMap((g) => [...g.topics, ...(g.extraTopics ?? [])]).filter((t) => t === q.topic);
+      expect(homes, `${q.id} ${q.topic}`).toHaveLength(1);
     }
     for (const cat of CATEGORY_ORDER) {
       expect(TOPIC_GROUPS[cat].reduce((sum, g) => sum + g.count, 0), cat).toBe(SKD.composition[cat]);
@@ -99,11 +100,26 @@ describe('porsi materi', () => {
     }
   });
 
+  it('soal di luar kisi-kisi hanya ikut bila diminta', () => {
+    const extra = ['Sinonim', 'Antonim', 'Analogi', 'Pengelompokan Kata', 'Figural Ketidaksamaan'];
+    const count = (qs: Question[]) => qs.filter((q) => extra.includes(q.topic)).length;
+    expect(count(questionPool('TIU'))).toBe(0);
+    expect(count(questionPool('TIU', true))).toBe(25);
+    const all = questionPool('TIU', true);
+    expect(new Set(pickQuestions(all, all.length, new Map())).size).toBe(all.length);
+  });
+
+  it('matriks berisi delapan gambar', () => {
+    const matrices = ALL_QUESTIONS.filter((q) => q.figural?.layout === 'matriks');
+    expect(matrices.length).toBeGreaterThan(0);
+    for (const q of matrices) expect(q.figural?.cells, q.id).toHaveLength(8);
+  });
+
   it('porsi tetap di setiap simulasi, seberapa pun banyak riwayatnya', () => {
     for (const cat of CATEGORY_ORDER) {
       const history: Session[] = [];
       for (let i = 0; i < 40; i++) {
-        const picked = pickQuestions(BY_CATEGORY[cat], SKD.composition[cat], countSeen(history));
+        const picked = pickQuestions(questionPool(cat), SKD.composition[cat], countSeen(history));
         expect(new Set(picked).size, cat).toBe(SKD.composition[cat]);
         perGroup(picked, cat).forEach((n, g) => {
           const { count, name } = TOPIC_GROUPS[cat][g];
@@ -116,11 +132,11 @@ describe('porsi materi', () => {
   });
 
   it('latihan pendek memakai perbandingan yang sama, dan "Semua" mengambil seluruh bank', () => {
-    expect(perGroup(pickQuestions(BY_CATEGORY.TIU, 5, new Map()), 'TIU')).toEqual([2, 2, 1]);
-    expect(perGroup(pickQuestions(BY_CATEGORY.TIU, 10, new Map()), 'TIU')).toEqual([4, 4, 2]);
+    expect(perGroup(pickQuestions(questionPool('TIU'), 5, new Map()), 'TIU')).toEqual([2, 2, 1]);
+    expect(perGroup(pickQuestions(questionPool('TIU'), 10, new Map()), 'TIU')).toEqual([4, 4, 2]);
     for (const cat of CATEGORY_ORDER) {
-      for (const n of [5, 10, 20]) expect(pickQuestions(BY_CATEGORY[cat], n, new Map()), cat).toHaveLength(n);
-      const all = BY_CATEGORY[cat];
+      for (const n of [5, 10, 20]) expect(pickQuestions(questionPool(cat), n, new Map()), cat).toHaveLength(n);
+      const all = questionPool(cat);
       expect(new Set(pickQuestions(all, all.length, new Map())).size, cat).toBe(all.length);
     }
   });
@@ -136,7 +152,7 @@ describe('porsi materi', () => {
 
 describe('penyusunan soal', () => {
   // Sengaja kurang dari 2 × 35, supaya sesi kedua harus mencampur soal baru dan soal lama.
-  const pool = BY_CATEGORY.TIU.slice(0, 50);
+  const pool = questionPool('TIU').slice(0, 50);
 
   it('mendahulukan soal yang belum pernah muncul', () => {
     const first = pickQuestions(pool, 35, new Map());
@@ -153,8 +169,8 @@ describe('penyusunan soal', () => {
       const want = SKD.composition[cat];
       // Diulang karena pembagian kursi sisa mengandung unsur acak.
       for (let i = 0; i < 30; i++) {
-        const first = pickQuestions(BY_CATEGORY[cat], want, new Map()).map((q) => q.id);
-        const second = pickQuestions(BY_CATEGORY[cat], want, countSeen([makeSession(first, {})])).map((q) => q.id);
+        const first = pickQuestions(questionPool(cat), want, new Map()).map((q) => q.id);
+        const second = pickQuestions(questionPool(cat), want, countSeen([makeSession(first, {})])).map((q) => q.id);
         expect(second.filter((id) => first.includes(id)), cat).toEqual([]);
         expect(second, cat).toHaveLength(want);
       }

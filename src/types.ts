@@ -14,7 +14,7 @@ export type Figure = Shape[];
 
 /** Gambar pada soal figural; gambar terakhir selalu "?" yang harus dicari. */
 export interface Figural {
-  layout: 'serial' | 'analogi';
+  layout: 'serial' | 'analogi' | 'matriks';
   cells: Figure[];
 }
 
@@ -33,7 +33,7 @@ export interface Question {
   /** Sub-materi, mis. "Pancasila", "Deret Angka", "Pelayanan Publik". */
   topic: string;
   text: string;
-  /** Hanya untuk soal figural serial dan analogi. */
+  /** Hanya untuk soal figural serial, analogi, dan matriks. */
   figural?: Figural;
   options: Option[];
   /** Kunci jawaban untuk TWK & TIU. TKP tidak punya kunci tunggal. */
@@ -47,6 +47,8 @@ export interface SessionConfig {
   mode: Mode;
   title: string;
   counts: Partial<Record<Category, number>>;
+  /** Hanya untuk latihan: ikutkan juga soal di luar kisi-kisi terbaru. */
+  includeExtra?: boolean;
   /** null = tanpa batas waktu. */
   durationSec: number | null;
   /** Mode belajar: pembahasan langsung muncul setelah menjawab. */

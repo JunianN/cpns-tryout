@@ -26,11 +26,15 @@ export function FigureView({ figure, className = 'h-20 w-20' }: { figure: Figure
 
 const CELL = 'h-13 w-13 sm:h-24 sm:w-24';
 
-/** Gambar soal. Serial: gambar berurutan lalu "?". Analogi: A : B = C : ?. */
+/** Gambar soal. Serial: gambar berurutan lalu "?". Analogi: A : B = C : ?. Matriks: 3 × 3 dengan "?" di kanan bawah. */
 export function QuestionFigure({ figural }: { figural: Figural }) {
   const separators = figural.layout === 'analogi' ? [':', '=', ':'] : [];
   return (
-    <div className="mt-5 flex flex-wrap items-center gap-2 sm:gap-3">
+    <div
+      className={`mt-5 gap-2 sm:gap-3 ${
+        figural.layout === 'matriks' ? 'grid w-fit grid-cols-3' : 'flex flex-wrap items-center'
+      }`}
+    >
       {figural.cells.map((cell, i) => (
         <Fragment key={i}>
           <FigureView figure={cell} className={CELL} />

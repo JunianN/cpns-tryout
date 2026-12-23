@@ -1097,4 +1097,214 @@ export const tiu: Question[] = [
     explanation:
       'Pasangan yang berjumlah 8: (2,6), (3,5), (4,4), (5,3), dan (6,2), yaitu 5 dari 36 kemungkinan.',
   },
+
+  // Penalaran induktif (kisi-kisi KepmenPANRB 674/2026)
+  {
+    id: 'tiu-086',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Selama tiga bulan terakhir, antrean di sebuah kantor kelurahan pada hari Senin selalu lebih panjang daripada hari kerja lain. Perkiraan yang paling berpeluang benar adalah ....',
+    options: [
+      { key: 'A', text: 'Antrean Senin depan pasti dua kali lebih panjang' },
+      { key: 'B', text: 'Antrean Selasa depan akan melebihi antrean Senin' },
+      { key: 'C', text: 'Antrean Senin depan cenderung terpanjang lagi' },
+      { key: 'D', text: 'Pelayanan pada Senin depan akan ditiadakan' },
+      { key: 'E', text: 'Warga hanya mengurus dokumen pada hari Senin' },
+    ],
+    answer: 'C',
+    explanation:
+      'Pola yang konsisten selama tiga bulan mendukung perkiraan bahwa antrean Senin depan juga terpanjang. Data itu tidak menunjukkan kepastian "dua kali lebih panjang", dan antrean di hari lain tetap ada sehingga warga tidak hanya datang pada hari Senin.',
+  },
+  {
+    id: 'tiu-087',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Permohonan lewat loket pada Januari sampai Mei berturut-turut 400, 370, 340, 305, dan 275. Pada bulan yang sama, permohonan daring berturut-turut 120, 150, 185, 215, dan 250. Kesimpulan yang paling didukung data adalah ....',
+    options: [
+      { key: 'A', text: 'Sebagian pemohon tampaknya beralih ke layanan daring' },
+      { key: 'B', text: 'Jumlah seluruh permohonan turun tajam sejak Januari' },
+      { key: 'C', text: 'Layanan daring sudah lebih banyak dipakai daripada loket' },
+      { key: 'D', text: 'Semua warga lebih menyukai layanan daring' },
+      { key: 'E', text: 'Layanan loket akan ditutup mulai bulan Juni' },
+    ],
+    answer: 'A',
+    explanation:
+      'Permohonan loket turun sekitar sebanyak kenaikan permohonan daring, sementara jumlah keseluruhannya hampir tetap (520–525). Penjelasan yang paling sesuai adalah peralihan sebagian pemohon. Pada bulan Mei loket masih lebih banyak dipakai, yaitu 275 berbanding 250.',
+  },
+  {
+    id: 'tiu-088',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Empat gedung memiliki jam operasional dan jumlah pegawai yang sama. Gedung 1 dan 2 mengganti semua lampunya dengan LED, sedangkan gedung 3 dan 4 tidak. Sebulan kemudian pemakaian listrik gedung 1 dan 2 turun 15%, sedangkan gedung 3 dan 4 tetap. Penjelasan yang paling masuk akal adalah ....',
+    options: [
+      { key: 'A', text: 'Jumlah pegawai di gedung 1 dan 2 berkurang' },
+      { key: 'B', text: 'Jam operasional gedung 1 dan 2 dipersingkat' },
+      { key: 'C', text: 'Gedung 3 dan 4 sejak awal paling hemat listrik' },
+      { key: 'D', text: 'Penggantian lampu menurunkan pemakaian listrik' },
+      { key: 'E', text: 'Pemakaian listrik di semua gedung sedang turun' },
+    ],
+    answer: 'D',
+    explanation:
+      'Keempat gedung serupa kecuali dalam hal lampu, dan hanya gedung yang mengganti lampu yang pemakaiannya turun. Perbedaan itulah penjelasan yang paling mungkin. Perubahan jumlah pegawai atau jam operasional bertentangan dengan informasi soal.',
+  },
+  {
+    id: 'tiu-089',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Sebuah kecamatan ingin mengetahui kepuasan seluruh warganya terhadap layanan publik. Survei yang hasilnya paling kuat untuk digeneralisasi ke seluruh warga adalah survei terhadap ....',
+    options: [
+      { key: 'A', text: '500 warga yang sedang datang ke kantor kecamatan' },
+      { key: 'B', text: '500 warga yang dipilih acak dari semua desa' },
+      { key: 'C', text: '500 pengikut akun media sosial kecamatan' },
+      { key: 'D', text: '500 warga dari desa terdekat dengan kantor' },
+      { key: 'E', text: '500 pegawai kecamatan beserta keluarganya' },
+    ],
+    answer: 'B',
+    explanation:
+      'Generalisasi kuat bila sampelnya mewakili seluruh populasi. Pemilihan acak dari semua desa memberi setiap kelompok warga peluang terpilih, sedangkan pilihan lain hanya menjangkau kelompok tertentu.',
+  },
+  {
+    id: 'tiu-090',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Sejak aplikasi presensi baru dipasang, keterlambatan pegawai turun. Kepala kantor menyimpulkan bahwa aplikasi itulah penyebabnya. Informasi yang paling melemahkan kesimpulan tersebut adalah ....',
+    options: [
+      { key: 'A', text: 'Aplikasi yang sama juga dipakai di beberapa kantor lain' },
+      { key: 'B', text: 'Sebagian pegawai belum hafal semua menu aplikasi itu' },
+      { key: 'C', text: 'Aplikasi itu dikembangkan oleh perusahaan dalam negeri' },
+      { key: 'D', text: 'Pegawai yang rajin tetap datang lebih awal seperti biasa' },
+      { key: 'E', text: 'Pada pekan yang sama jam masuk kantor dimundurkan' },
+    ],
+    answer: 'E',
+    explanation:
+      'Jam masuk yang dimundurkan memberi penjelasan lain atas turunnya keterlambatan, sehingga aplikasi belum tentu penyebabnya. Informasi lain tidak menawarkan penyebab alternatif.',
+  },
+  {
+    id: 'tiu-091',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Kasus diare di Desa Mekar turun setelah sumur umumnya diberi penyaring air. Petugas menduga penyaring itulah penyebabnya. Informasi yang paling memperkuat dugaan petugas adalah ....',
+    options: [
+      { key: 'A', text: 'Penyaring air itu dibeli dengan menggunakan dana desa' },
+      { key: 'B', text: 'Desa lain yang memasang penyaring juga mengalami penurunan' },
+      { key: 'C', text: 'Desa tetangga tanpa penyaring juga mengalami penurunan' },
+      { key: 'D', text: 'Warga menyukai rasa air sumur yang sudah disaring' },
+      { key: 'E', text: 'Sumur di Desa Mekar lebih banyak daripada di desa lain' },
+    ],
+    answer: 'B',
+    explanation:
+      'Hasil serupa di desa lain yang memasang penyaring menunjukkan pola yang berulang, sehingga dugaan makin kuat. Sebaliknya, penurunan di desa tanpa penyaring justru melemahkannya karena menunjukkan kemungkinan penyebab lain.',
+  },
+  {
+    id: 'tiu-092',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Lima cabang perpustakaan mencatat rata-rata pengunjung harian. Cabang yang buka 6 jam didatangi 90 orang, 7 jam 110 orang, 8 jam 128 orang, 9 jam 151 orang, dan 10 jam 170 orang. Jika pola ini berlanjut, cabang serupa yang buka 11 jam diperkirakan didatangi ....',
+    options: [
+      { key: 'A', text: 'Sekitar 150 orang' },
+      { key: 'B', text: 'Sekitar 170 orang' },
+      { key: 'C', text: 'Sekitar 230 orang' },
+      { key: 'D', text: 'Sekitar 190 orang' },
+      { key: 'E', text: 'Sekitar 300 orang' },
+    ],
+    answer: 'D',
+    explanation:
+      'Setiap tambahan satu jam buka diikuti kenaikan sekitar 20 pengunjung (20, 18, 23, 19). Dari 170 orang pada 10 jam, perkiraan untuk 11 jam adalah sekitar 190 orang.',
+  },
+  {
+    id: 'tiu-093',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Empat tanaman sejenis diberi perlakuan berbeda. Tanaman P disiram tiap hari dan terkena matahari, lalu tumbuh subur. Tanaman Q disiram tiap hari tanpa matahari, lalu layu. Tanaman R disiram dua hari sekali dan terkena matahari, lalu tumbuh subur. Tanaman S disiram dua hari sekali tanpa matahari, lalu layu. Kesimpulan yang paling didukung adalah ....',
+    options: [
+      { key: 'A', text: 'Penyiraman setiap hari membuat tanaman itu layu' },
+      { key: 'B', text: 'Tanaman itu dapat tumbuh subur tanpa disiram' },
+      { key: 'C', text: 'Cahaya matahari menentukan kesuburan tanaman itu' },
+      { key: 'D', text: 'Tanaman itu hanya subur jika disiram setiap hari' },
+      { key: 'E', text: 'Tanaman yang jarang disiram pasti akan layu' },
+    ],
+    answer: 'C',
+    explanation:
+      'Kedua tanaman yang subur (P dan R) sama-sama terkena matahari, dan kedua tanaman yang layu (Q dan S) sama-sama tidak. Frekuensi penyiraman tidak membedakan hasilnya. Tidak ada tanaman yang sama sekali tidak disiram, jadi hal itu tidak dapat disimpulkan.',
+  },
+  {
+    id: 'tiu-094',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Dari 2.000 berkas lamaran, 200 berkas diperiksa secara acak dan 30 di antaranya tidak lengkap. Perkiraan paling masuk akal untuk jumlah seluruh berkas yang tidak lengkap adalah ....',
+    options: [
+      { key: 'A', text: 'Sekitar 300 berkas' },
+      { key: 'B', text: 'Sekitar 30 berkas' },
+      { key: 'C', text: 'Sekitar 150 berkas' },
+      { key: 'D', text: 'Sekitar 230 berkas' },
+      { key: 'E', text: 'Sekitar 600 berkas' },
+    ],
+    answer: 'A',
+    explanation:
+      'Pada sampel acak, 30 dari 200 berkas atau 15% tidak lengkap. Jika proporsi itu berlaku untuk seluruh berkas, 15% × 2.000 = 300 berkas.',
+  },
+  {
+    id: 'tiu-095',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Seorang peneliti mengamati 40 burung di sebuah pulau dan semuanya dapat terbang. Ia menyimpulkan bahwa semua burung di pulau itu dapat terbang. Temuan yang menggugurkan kesimpulan tersebut adalah ....',
+    options: [
+      { key: 'A', text: 'Sepuluh burung lain di pulau itu juga dapat terbang' },
+      { key: 'B', text: 'Di pulau lain terdapat burung yang tidak dapat terbang' },
+      { key: 'C', text: 'Sebagian burung di pulau itu jarang terbang jauh' },
+      { key: 'D', text: 'Jumlah burung di pulau itu berkurang setiap tahun' },
+      { key: 'E', text: 'Satu jenis burung di pulau itu tidak dapat terbang' },
+    ],
+    answer: 'E',
+    explanation:
+      'Kesimpulan "semua" gugur oleh satu contoh yang berlawanan di pulau yang sama. Burung di pulau lain berada di luar cakupan kesimpulan, dan burung yang jarang terbang tetap dapat terbang.',
+  },
+  {
+    id: 'tiu-096',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Hujan lebat turun di Kota P yang saluran airnya tersumbat, lalu terjadi banjir. Hujan lebat turun di Kota Q yang saluran airnya lancar, dan tidak terjadi banjir. Hujan ringan turun di Kota R yang saluran airnya tersumbat, dan tidak terjadi banjir. Hujan lebat turun di Kota S yang saluran airnya tersumbat, lalu terjadi banjir. Pola yang paling sesuai adalah ....',
+    options: [
+      { key: 'A', text: 'Hujan lebat saja sudah cukup untuk menimbulkan banjir' },
+      { key: 'B', text: 'Saluran tersumbat selalu diikuti banjir saat hujan' },
+      { key: 'C', text: 'Banjir cenderung terjadi jika kedua faktor muncul bersama' },
+      { key: 'D', text: 'Hujan ringan mencegah saluran air menjadi tersumbat' },
+      { key: 'E', text: 'Kota dengan saluran lancar tidak pernah dilanda hujan lebat' },
+    ],
+    answer: 'C',
+    explanation:
+      'Banjir hanya terjadi di Kota P dan S, yaitu saat hujan lebat bertemu saluran yang tersumbat. Kota Q menunjukkan hujan lebat saja tidak cukup, dan Kota R menunjukkan saluran tersumbat saja juga tidak cukup.',
+  },
+  {
+    id: 'tiu-097',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Di sebuah kota pantai, pada bulan-bulan ketika penjualan es krim naik, jumlah orang yang pingsan karena kepanasan juga naik. Penjelasan yang paling masuk akal adalah ....',
+    options: [
+      { key: 'A', text: 'Makan es krim menyebabkan orang pingsan kepanasan' },
+      { key: 'B', text: 'Cuaca yang lebih panas mendorong kenaikan keduanya' },
+      { key: 'C', text: 'Orang yang pingsan biasanya diberi es krim' },
+      { key: 'D', text: 'Naiknya kasus pingsan menurunkan harga es krim' },
+      { key: 'E', text: 'Penjual es krim lebih mudah pingsan kepanasan' },
+    ],
+    answer: 'B',
+    explanation:
+      'Dua hal yang naik bersamaan tidak otomatis saling menyebabkan. Cuaca panas adalah faktor ketiga yang wajar menjelaskan keduanya: orang lebih banyak membeli es krim dan lebih berisiko kepanasan.',
+  },
+  {
+    id: 'tiu-098',
+    category: 'TIU',
+    topic: 'Penalaran Induktif',
+    text: 'Lima pelatihan daring dari sebuah lembaga yang diikuti Rina selalu dimulai tepat waktu. Rina memperkirakan pelatihan keenam juga akan tepat waktu. Informasi yang paling memperkuat perkiraan itu adalah ....',
+    options: [
+      { key: 'A', text: 'Pelatihan keenam ditangani oleh tim penyelenggara yang sama' },
+      { key: 'B', text: 'Pelatihan keenam memakai sistem dan penyelenggara yang baru' },
+      { key: 'C', text: 'Pelatihan keenam berlangsung lebih lama daripada sebelumnya' },
+      { key: 'D', text: 'Pelatihan keenam diikuti peserta dari lebih banyak kota' },
+      { key: 'E', text: 'Pelatihan keenam biayanya lebih murah daripada sebelumnya' },
+    ],
+    answer: 'A',
+    explanation:
+      'Perkiraan dari pengalaman lalu makin kuat bila kasus baru serupa dalam hal yang berpengaruh. Tim penyelenggara yang sama berkaitan langsung dengan ketepatan waktu, sedangkan penyelenggara baru justru melemahkan perkiraan itu.',
+  },
 ];

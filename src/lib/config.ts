@@ -1,8 +1,9 @@
 import type { Category } from '../types';
 
 /**
- * Aturan SKD CAT BKN yang dipakai sejak seleksi CPNS 2021.
- * Cek ulang setiap ada PermenPANRB baru — nilai ambang batas bisa berubah.
+ * Aturan SKD menurut KepmenPANRB 674/2026 (seleksi CPNS 2026), nilai ambang batas untuk kebutuhan umum.
+ * https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf
+ * Cek ulang setiap ada keputusan baru — kisi-kisi dan nilai ambang batas bisa berubah.
  */
 export const SKD = {
   durationMin: 100,
@@ -17,11 +18,13 @@ export interface TopicGroup {
   /** Jumlah soal di satu simulasi penuh. Latihan memakai perbandingan yang sama. */
   count: number;
   topics: string[];
+  /** Topik di luar kisi-kisi terbaru: tidak pernah masuk simulasi, hanya latihan bila diminta. */
+  extraTopics?: string[];
 }
 
 /**
- * Porsi tiap kelompok materi di satu simulasi. BKN tidak mengumumkan rincian ini, jadi angkanya
- * pilihan sendiri. Jaga `count` paling banyak setengah isi kelompok di bank soal, supaya dua
+ * Porsi tiap kelompok materi di satu simulasi. KepmenPANRB hanya menyebut materinya, bukan
+ * jumlah soalnya, jadi angkanya pilihan sendiri. Jaga `count` paling banyak setengah isi kelompok di bank soal, supaya dua
  * simulasi berturut-turut tidak mengulang soal.
  */
 export const TOPIC_GROUPS: Record<Category, TopicGroup[]> = {
@@ -46,7 +49,8 @@ export const TOPIC_GROUPS: Record<Category, TopicGroup[]> = {
     {
       name: 'Verbal',
       count: 14,
-      topics: ['Sinonim', 'Antonim', 'Analogi', 'Pengelompokan Kata', 'Silogisme', 'Penalaran Analitis'],
+      topics: ['Silogisme', 'Penalaran Induktif', 'Penalaran Analitis'],
+      extraTopics: ['Sinonim', 'Antonim', 'Analogi', 'Pengelompokan Kata'],
     },
     {
       name: 'Numerik',
@@ -65,7 +69,12 @@ export const TOPIC_GROUPS: Record<Category, TopicGroup[]> = {
         'Soal Cerita',
       ],
     },
-    { name: 'Figural', count: 7, topics: ['Figural Serial', 'Figural Analogi', 'Figural Ketidaksamaan'] },
+    {
+      name: 'Figural',
+      count: 7,
+      topics: ['Figural Serial', 'Figural Analogi', 'Penalaran Matriks'],
+      extraTopics: ['Figural Ketidaksamaan'],
+    },
   ],
   // 45 soal untuk 6 aspek: masing-masing 7 atau 8, bergantian antarsimulasi.
   TKP: [

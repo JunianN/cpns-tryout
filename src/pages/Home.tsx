@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Modal from '../components/Modal';
 import { CATEGORY_INFO, CATEGORY_ORDER, SKD, scaledDurationSec } from '../lib/config';
 import { startSession } from '../lib/exam';
-import { BY_CATEGORY } from '../lib/questions';
+import { questionPool } from '../lib/questions';
 import { getActiveSession } from '../lib/storage';
 import type { Category, SessionConfig } from '../types';
 
@@ -12,7 +12,7 @@ const toMinutes = (sec: number) => Math.round(sec / 60);
 
 function simulationConfig(): SessionConfig {
   const counts = Object.fromEntries(
-    CATEGORY_ORDER.map((c) => [c, Math.min(SKD.composition[c], BY_CATEGORY[c].length)]),
+    CATEGORY_ORDER.map((c) => [c, Math.min(SKD.composition[c], questionPool(c).length)]),
   ) as Record<Category, number>;
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   return {
@@ -33,12 +33,15 @@ export default function Home() {
   const [count, setCount] = useState(10);
   const [studyMode, setStudyMode] = useState(true);
   const [useTimer, setUseTimer] = useState(false);
+  const [wantExtra, setWantExtra] = useState(false);
 
   const sim = simulationConfig();
   const simTotal = Object.values(sim.counts).reduce((a, b) => a + (b ?? 0), 0);
   const simIsFull = CATEGORY_ORDER.every((c) => sim.counts[c] === SKD.composition[c]);
 
-  const available = BY_CATEGORY[category].length;
+  const extraCount = questionPool(category, true).length - questionPool(category).length;
+  const includeExtra = wantExtra && extraCount > 0;
+  const available = questionPool(category, includeExtra).length;
   const practiceCount = count === 0 ? available : Math.min(count, available);
 
   const begin = (config: SessionConfig, force = false) => {
@@ -55,6 +58,7 @@ export default function Home() {
       mode: 'latihan',
       title: `Latihan ${category}`,
       counts: { [category]: practiceCount },
+      includeExtra,
       durationSec: useTimer ? scaledDurationSec(practiceCount) : null,
       studyMode,
     });
@@ -189,6 +193,17 @@ export default function Home() {
               />
               Pakai timer ({toMinutes(scaledDurationSec(practiceCount))} menit)
             </label>
+            {extraCount > 0 && (
+              <label className="flex items-center gap-2 text-sm text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={wantExtra}
+                  onChange={(e) => setWantExtra(e.target.checked)}
+                  className="h-4 w-4 accent-blue-700"
+                />
+                Sertakan {extraCount} soal di luar kisi-kisi 2026
+              </label>
+            )}
           </div>
 
           <button
@@ -229,8 +244,8 @@ export default function Home() {
           </table>
         </div>
         <p className="mt-3 text-xs text-slate-500">
-          Peserta lolos SKD jika memenuhi passing grade di ketiga tes. Ambang batas mengacu pada ketentuan seleksi CPNS
-          terakhir dan dapat berubah setiap tahun.
+          Peserta lolos SKD jika memenuhi passing grade di ketiga tes. Ambang batas mengacu pada KepmenPANRB 674/2026
+          untuk formasi umum dan dapat berubah setiap tahun.
         </p>
       </section>
 

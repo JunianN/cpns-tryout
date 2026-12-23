@@ -9,7 +9,7 @@ import type {
   TopicResult,
 } from '../types';
 import { CATEGORY_ORDER, SKD, TOPIC_GROUPS } from './config';
-import { BY_CATEGORY, getQuestion } from './questions';
+import { getQuestion, questionPool } from './questions';
 import { deleteSession, getActiveSession, getFinishedSessions, saveSession, setActiveSessionId } from './storage';
 
 export const OPTION_KEYS: OptionKey[] = ['A', 'B', 'C', 'D', 'E'];
@@ -44,7 +44,10 @@ export function pickQuestions(pool: Question[], want: number, seen: Map<string, 
   const timesSeen = (q: Question) => seen.get(q.id) ?? 0;
   const leastSeen = shuffle(pool).sort((a, b) => timesSeen(a) - timesSeen(b));
   const groups = (pool.length ? TOPIC_GROUPS[pool[0].category] : [])
-    .map(({ count, topics }) => ({ count, items: leastSeen.filter((q) => topics.includes(q.topic)) }))
+    .map(({ count, topics, extraTopics = [] }) => ({
+      count,
+      items: leastSeen.filter((q) => topics.includes(q.topic) || extraTopics.includes(q.topic)),
+    }))
     .filter((g) => g.items.length > 0);
   const totalCount = groups.reduce((sum, g) => sum + g.count, 0);
 
@@ -90,7 +93,10 @@ export function startSession(config: SessionConfig): Session {
 
   // Urutan seperti CAT: dikelompokkan TWK → TIU → TKP, soal diacak di dalam kelompoknya.
   const seen = countSeen(getFinishedSessions());
-  const questions = CATEGORY_ORDER.flatMap((cat) => pickQuestions(BY_CATEGORY[cat], config.counts[cat] ?? 0, seen));
+  const includeExtra = config.mode === 'latihan' && config.includeExtra;
+  const questions = CATEGORY_ORDER.flatMap((cat) =>
+    pickQuestions(questionPool(cat, includeExtra), config.counts[cat] ?? 0, seen),
+  );
 
   const session: Session = {
     id: newId(),
