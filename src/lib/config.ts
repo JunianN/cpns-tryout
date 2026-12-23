@@ -12,6 +12,72 @@ export const SKD = {
   pointsPerQuestion: 5,
 };
 
+export interface TopicGroup {
+  name: string;
+  /** Jumlah soal di satu simulasi penuh. Latihan memakai perbandingan yang sama. */
+  count: number;
+  topics: string[];
+}
+
+/**
+ * Porsi tiap kelompok materi di satu simulasi. BKN tidak mengumumkan rincian ini, jadi angkanya
+ * pilihan sendiri. Jaga `count` paling banyak setengah isi kelompok di bank soal, supaya dua
+ * simulasi berturut-turut tidak mengulang soal.
+ */
+export const TOPIC_GROUPS: Record<Category, TopicGroup[]> = {
+  TWK: [
+    { name: 'Nasionalisme & NKRI', count: 4, topics: ['Nasionalisme', 'NKRI', 'Wawasan Nusantara', 'Bhinneka Tunggal Ika'] },
+    { name: 'Integritas', count: 2, topics: ['Integritas'] },
+    { name: 'Bela negara', count: 2, topics: ['Bela Negara'] },
+    { name: 'Pancasila', count: 5, topics: ['Pancasila', 'Sejarah Perumusan Dasar Negara'] },
+    {
+      name: 'UUD 1945 & lembaga negara',
+      count: 10,
+      topics: ['UUD 1945', 'Lembaga Negara', 'Tujuan Negara', 'Peraturan Perundang-undangan'],
+    },
+    {
+      name: 'Sejarah bangsa',
+      count: 4,
+      topics: ['Sejarah Pergerakan Nasional', 'Sejarah Kemerdekaan', 'Sejarah Ketatanegaraan'],
+    },
+    { name: 'Bahasa negara', count: 3, topics: ['Bahasa Negara'] },
+  ],
+  TIU: [
+    {
+      name: 'Verbal',
+      count: 14,
+      topics: ['Sinonim', 'Antonim', 'Analogi', 'Pengelompokan Kata', 'Silogisme', 'Penalaran Analitis'],
+    },
+    {
+      name: 'Numerik',
+      count: 14,
+      topics: [
+        'Deret Angka',
+        'Deret Huruf',
+        'Aritmetika',
+        'Aritmetika Sosial',
+        'Aljabar',
+        'Pecahan',
+        'Persentase',
+        'Perbandingan',
+        'Rata-rata',
+        'Peluang',
+        'Soal Cerita',
+      ],
+    },
+    { name: 'Figural', count: 7, topics: ['Figural Serial', 'Figural Analogi', 'Figural Ketidaksamaan'] },
+  ],
+  // 45 soal untuk 6 aspek: masing-masing 7 atau 8, bergantian antarsimulasi.
+  TKP: [
+    'Pelayanan Publik',
+    'Jejaring Kerja',
+    'Sosial Budaya',
+    'Teknologi Informasi & Komunikasi',
+    'Profesionalisme',
+    'Anti-Radikalisme',
+  ].map((name) => ({ name, count: 7.5, topics: [name] })),
+};
+
 export const CATEGORY_ORDER: Category[] = ['TWK', 'TIU', 'TKP'];
 
 export const CATEGORY_INFO: Record<

@@ -8,7 +8,7 @@ import type {
   SessionResult,
   TopicResult,
 } from '../types';
-import { CATEGORY_ORDER, SKD } from './config';
+import { CATEGORY_ORDER, SKD, TOPIC_GROUPS } from './config';
 import { BY_CATEGORY, getQuestion } from './questions';
 import { deleteSession, getActiveSession, getFinishedSessions, saveSession, setActiveSessionId } from './storage';
 
@@ -36,13 +36,44 @@ export function countSeen(sessions: Session[]): Map<string, number> {
   return seen;
 }
 
-/** Mengambil `want` soal secara acak, mendahulukan yang paling jarang muncul. */
+/**
+ * Mengambil `want` soal satu kategori dengan porsi tetap per kelompok materi (lihat TOPIC_GROUPS).
+ * Di dalam tiap kelompok, soal dipilih acak dengan mendahulukan yang paling jarang muncul.
+ */
 export function pickQuestions(pool: Question[], want: number, seen: Map<string, number>): Question[] {
-  const leastSeen = shuffle(pool)
-    .sort((a, b) => (seen.get(a.id) ?? 0) - (seen.get(b.id) ?? 0))
-    .slice(0, want);
-  // Diacak lagi agar soal yang jarang muncul tidak selalu berada di awal.
-  return shuffle(leastSeen);
+  const timesSeen = (q: Question) => seen.get(q.id) ?? 0;
+  const leastSeen = shuffle(pool).sort((a, b) => timesSeen(a) - timesSeen(b));
+  const groups = (pool.length ? TOPIC_GROUPS[pool[0].category] : [])
+    .map(({ count, topics }) => ({ count, items: leastSeen.filter((q) => topics.includes(q.topic)) }))
+    .filter((g) => g.items.length > 0);
+  const totalCount = groups.reduce((sum, g) => sum + g.count, 0);
+
+  const shares = groups.map(({ count, items }) => {
+    const quota = (want * count) / totalCount;
+    const taken = Math.min(Math.floor(quota), items.length);
+    // Pecahan jatah menjadi peluang mendapat kursi sisa, agar kelompok kecil tetap kebagian di latihan pendek.
+    const fraction = quota % 1;
+    return { items, taken, fraction, luck: Math.random() ** (1 / (fraction || 1)) };
+  });
+
+  let left = Math.min(want, leastSeen.length) - shares.reduce((sum, s) => sum + s.taken, 0);
+  while (left > 0) {
+    const open = shares
+      .filter((s) => s.taken < s.items.length)
+      .sort(
+        (a, b) =>
+          Number(b.fraction > 0) - Number(a.fraction > 0) ||
+          timesSeen(a.items[a.taken]) - timesSeen(b.items[b.taken]) ||
+          b.luck - a.luck,
+      )
+      .slice(0, left);
+    if (open.length === 0) break;
+    for (const s of open) s.taken++;
+    left -= open.length;
+  }
+
+  // Diacak lagi agar kelompok materi dan soal yang jarang muncul tidak mengumpul.
+  return shuffle(shares.flatMap((s) => s.items.slice(0, s.taken)));
 }
 
 /** Pilihan jawaban sesuai urutan tampil di sesi ini. Huruf A–E di layar mengikuti posisinya. */

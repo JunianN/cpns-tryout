@@ -10,9 +10,9 @@ import {
   scoreSession,
   scoreTopics,
 } from './exam';
-import { SKD, scaledDurationSec } from './config';
+import { CATEGORY_ORDER, SKD, TOPIC_GROUPS, scaledDurationSec } from './config';
 import { figureKey } from './figure';
-import type { Session } from '../types';
+import type { Question, Session } from '../types';
 
 function makeSession(questionIds: string[], answers: Session['answers']): Session {
   return {
@@ -79,6 +79,61 @@ describe('bank soal', () => {
   });
 });
 
+describe('porsi materi', () => {
+  const perGroup = (questions: Question[], cat: Question['category']) =>
+    TOPIC_GROUPS[cat].map((g) => questions.filter((q) => g.topics.includes(q.topic)).length);
+
+  it('setiap topik masuk tepat satu kelompok, dan jumlahnya sesuai komposisi SKD', () => {
+    for (const q of ALL_QUESTIONS) {
+      expect(TOPIC_GROUPS[q.category].filter((g) => g.topics.includes(q.topic)), `${q.id} ${q.topic}`).toHaveLength(1);
+    }
+    for (const cat of CATEGORY_ORDER) {
+      expect(TOPIC_GROUPS[cat].reduce((sum, g) => sum + g.count, 0), cat).toBe(SKD.composition[cat]);
+    }
+  });
+
+  it('isi bank tiap kelompok cukup untuk dua simulasi', () => {
+    for (const cat of CATEGORY_ORDER) {
+      const inBank = perGroup(BY_CATEGORY[cat], cat);
+      TOPIC_GROUPS[cat].forEach((g, i) => expect(inBank[i], g.name).toBeGreaterThanOrEqual(g.count * 2));
+    }
+  });
+
+  it('porsi tetap di setiap simulasi, seberapa pun banyak riwayatnya', () => {
+    for (const cat of CATEGORY_ORDER) {
+      const history: Session[] = [];
+      for (let i = 0; i < 40; i++) {
+        const picked = pickQuestions(BY_CATEGORY[cat], SKD.composition[cat], countSeen(history));
+        expect(new Set(picked).size, cat).toBe(SKD.composition[cat]);
+        perGroup(picked, cat).forEach((n, g) => {
+          const { count, name } = TOPIC_GROUPS[cat][g];
+          expect(n, name).toBeGreaterThanOrEqual(Math.floor(count));
+          expect(n, name).toBeLessThanOrEqual(Math.ceil(count));
+        });
+        history.push(makeSession(picked.map((q) => q.id), {}));
+      }
+    }
+  });
+
+  it('latihan pendek memakai perbandingan yang sama, dan "Semua" mengambil seluruh bank', () => {
+    expect(perGroup(pickQuestions(BY_CATEGORY.TIU, 5, new Map()), 'TIU')).toEqual([2, 2, 1]);
+    expect(perGroup(pickQuestions(BY_CATEGORY.TIU, 10, new Map()), 'TIU')).toEqual([4, 4, 2]);
+    for (const cat of CATEGORY_ORDER) {
+      for (const n of [5, 10, 20]) expect(pickQuestions(BY_CATEGORY[cat], n, new Map()), cat).toHaveLength(n);
+      const all = BY_CATEGORY[cat];
+      expect(new Set(pickQuestions(all, all.length, new Map())).size, cat).toBe(all.length);
+    }
+  });
+
+  it('kelompok kecil tetap muncul di latihan 5 soal', () => {
+    const totals = TOPIC_GROUPS.TWK.map(() => 0);
+    for (let i = 0; i < 400; i++) {
+      perGroup(pickQuestions(BY_CATEGORY.TWK, 5, new Map()), 'TWK').forEach((n, g) => (totals[g] += n));
+    }
+    for (const n of totals) expect(n).toBeGreaterThan(0);
+  });
+});
+
 describe('penyusunan soal', () => {
   // Sengaja kurang dari 2 × 35, supaya sesi kedua harus mencampur soal baru dan soal lama.
   const pool = BY_CATEGORY.TIU.slice(0, 50);
@@ -94,12 +149,15 @@ describe('penyusunan soal', () => {
   });
 
   it('dua simulasi berturut-turut tidak mengulang satu soal pun', () => {
-    for (const cat of ['TWK', 'TIU', 'TKP'] as const) {
+    for (const cat of CATEGORY_ORDER) {
       const want = SKD.composition[cat];
-      const first = pickQuestions(BY_CATEGORY[cat], want, new Map()).map((q) => q.id);
-      const second = pickQuestions(BY_CATEGORY[cat], want, countSeen([makeSession(first, {})])).map((q) => q.id);
-      expect(second.filter((id) => first.includes(id)), cat).toEqual([]);
-      expect(second, cat).toHaveLength(want);
+      // Diulang karena pembagian kursi sisa mengandung unsur acak.
+      for (let i = 0; i < 30; i++) {
+        const first = pickQuestions(BY_CATEGORY[cat], want, new Map()).map((q) => q.id);
+        const second = pickQuestions(BY_CATEGORY[cat], want, countSeen([makeSession(first, {})])).map((q) => q.id);
+        expect(second.filter((id) => first.includes(id)), cat).toEqual([]);
+        expect(second, cat).toHaveLength(want);
+      }
     }
   });
 

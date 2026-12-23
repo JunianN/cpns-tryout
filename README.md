@@ -28,9 +28,21 @@ Nilai ini ada di [`src/lib/config.ts`](src/lib/config.ts). Perbarui bila ada ket
 | TIU | 85 | Sinonim, antonim, analogi, silogisme, penalaran analitis, deret, aritmetika, soal cerita, peluang, figural (serial, analogi, ketidaksamaan) |
 | TKP | 90 | Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, anti-radikalisme |
 
-Semua soal ditulis sendiri dan dilengkapi pembahasan. Penyusunan sesi mendahulukan soal yang paling jarang
-muncul di riwayat, dan urutan pilihan A–E diacak di setiap sesi. Isinya setidaknya dua kali kebutuhan SKD,
-jadi dua simulasi berturut-turut tidak mengulang soal.
+Semua soal ditulis sendiri dan dilengkapi pembahasan.
+
+Setiap simulasi memakai porsi materi yang tetap:
+
+| Tes | Porsi per simulasi |
+| --- | --- |
+| TWK | UUD 1945 & lembaga negara 10, Pancasila 5, nasionalisme & NKRI 4, sejarah bangsa 4, bahasa negara 3, integritas 2, bela negara 2 |
+| TIU | Verbal 14, numerik 14, figural 7 |
+| TKP | 7–8 soal untuk masing-masing dari 6 aspek, bergantian antarsimulasi |
+
+BKN tidak mengumumkan rincian per submateri, jadi porsi ini pilihan proyek ini dan bisa diubah lewat `TOPIC_GROUPS` di
+[`src/lib/config.ts`](src/lib/config.ts). Latihan per materi memakai perbandingan yang sama.
+
+Di dalam tiap kelompok, soal yang paling jarang muncul di riwayat didahulukan, dan urutan pilihan A–E diacak di setiap
+sesi. Isi tiap kelompok setidaknya dua kali porsinya, jadi dua simulasi berturut-turut tidak mengulang soal.
 
 ## Tech stack
 
@@ -63,7 +75,7 @@ juga bisa di-host di sub-path mana pun.
 src/
 ├── data/questions/   # bank soal: twk.ts, tiu.ts, tiu-figural.ts, tkp.ts
 ├── lib/
-│   ├── config.ts     # komposisi, durasi, passing grade
+│   ├── config.ts     # komposisi, porsi materi, durasi, passing grade
 │   ├── exam.ts       # membuat sesi, penilaian, format waktu
 │   ├── figure.ts     # geometri dan deskripsi gambar soal figural
 │   ├── questions.ts  # indeks bank soal
@@ -74,15 +86,16 @@ src/
 
 ## Menambah soal
 
-Tambahkan objek ke file kategori yang sesuai di `src/data/questions/`. ID harus unik.
+Tambahkan objek ke file kategori yang sesuai di `src/data/questions/`. ID harus unik, dan
+`topic` harus terdaftar di `TOPIC_GROUPS` (`src/lib/config.ts`).
 
 - **TWK/TIU**: isi `answer` dengan kunci (`'A'`–`'E'`).
 - **TKP**: beri setiap opsi `score` 1–5, masing-masing tepat satu kali.
 - **TIU figural**: tambahkan di `tiu-figural.ts` dengan fungsi `serial`, `analogi`, atau `berbeda`. Gambar disusun dari data
   bentuk dan dirender sebagai SVG, jadi tidak perlu file gambar.
 
-`npm test` akan gagal bila ada ID ganda, kunci tidak valid, bobot TKP tidak lengkap, atau jumlah soal suatu kategori
-kurang dari komposisi SKD. Karena urutan pilihan diacak, jangan menyebut huruf pilihan di pembahasan (mis. "pilihan D");
+`npm test` akan gagal bila ada ID ganda, kunci tidak valid, bobot TKP tidak lengkap, topik belum terdaftar, atau isi
+suatu kelompok materi kurang dari dua kali porsinya. Karena urutan pilihan diacak, jangan menyebut huruf pilihan di pembahasan (mis. "pilihan D");
 sebutkan isinya. Buat panjang pilihan setara, agar jawaban terbaik tidak bisa ditebak dari panjangnya. Hindari juga opsi seperti "semua jawaban di atas benar".
 
 ## Rencana pengembangan
