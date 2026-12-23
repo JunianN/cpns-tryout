@@ -11,6 +11,7 @@ import {
   scoreTopics,
 } from './exam';
 import { SKD, scaledDurationSec } from './config';
+import { figureKey } from './figure';
 import type { Session } from '../types';
 
 function makeSession(questionIds: string[], answers: Session['answers']): Session {
@@ -51,6 +52,27 @@ describe('bank soal', () => {
     }
   });
 
+  it('kelima gambar pada soal figural terlihat berbeda dan tidak keluar kanvas', () => {
+    const figural = ALL_QUESTIONS.filter((q) => q.options.some((o) => o.figure));
+    expect(figural.length).toBeGreaterThan(0);
+    for (const q of figural) {
+      const keys = q.options.map((o) => figureKey(o.figure ?? []));
+      expect(new Set(keys).size, q.id).toBe(5);
+      for (const fig of [...q.options.map((o) => o.figure ?? []), ...(q.figural?.cells ?? [])]) {
+        const coords = (figureKey(fig).match(/-?\d+,-?\d+/g) ?? []).flatMap((p) => p.split(',').map(Number));
+        expect(Math.min(...coords), q.id).toBeGreaterThanOrEqual(3);
+        expect(Math.max(...coords), q.id).toBeLessThanOrEqual(97);
+      }
+    }
+  });
+
+  it('gambar yang diputar tetapi terlihat sama dianggap sama', () => {
+    const square = { kind: 'poligon', name: 'persegi', x: 50, y: 50, r: 30 } as const;
+    const arrow = { ...square, name: 'panah' } as const;
+    expect(figureKey([{ ...square, rot: 90 }])).toBe(figureKey([square]));
+    expect(figureKey([{ ...arrow, rot: 90 }])).not.toBe(figureKey([arrow]));
+  });
+
   it('pembahasan tidak menyebut huruf pilihan, karena urutan pilihan diacak', () => {
     const letterRef = /\b(pilihan|opsi|jawaban)\s+[A-E]\b|\([A-E](,\s*[A-E])*\)/i;
     for (const q of ALL_QUESTIONS) expect(q.explanation, q.id).not.toMatch(letterRef);
@@ -58,7 +80,8 @@ describe('bank soal', () => {
 });
 
 describe('penyusunan soal', () => {
-  const pool = BY_CATEGORY.TIU;
+  // Sengaja kurang dari 2 × 35, supaya sesi kedua harus mencampur soal baru dan soal lama.
+  const pool = BY_CATEGORY.TIU.slice(0, 50);
 
   it('mendahulukan soal yang belum pernah muncul', () => {
     const first = pickQuestions(pool, 35, new Map());

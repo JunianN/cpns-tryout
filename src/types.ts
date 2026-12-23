@@ -1,9 +1,28 @@
 export type Category = 'TWK' | 'TIU' | 'TKP';
 export type OptionKey = 'A' | 'B' | 'C' | 'D' | 'E';
 
+export type Point = [number, number];
+export type PolygonName = 'segitiga' | 'persegi' | 'segilima' | 'segienam' | 'panah' | 'hurufL' | 'bendera';
+
+/** Bentuk pada kanvas 100 × 100. `rot` dalam derajat searah jarum jam, `solid` berarti hitam. */
+export type Shape =
+  | { kind: 'poligon'; name: PolygonName; x: number; y: number; r: number; rot?: number; flip?: boolean; solid?: boolean }
+  | { kind: 'lingkaran'; x: number; y: number; r: number; solid?: boolean }
+  | { kind: 'garis'; x1: number; y1: number; x2: number; y2: number };
+
+export type Figure = Shape[];
+
+/** Gambar pada soal figural; gambar terakhir selalu "?" yang harus dicari. */
+export interface Figural {
+  layout: 'serial' | 'analogi';
+  cells: Figure[];
+}
+
 export interface Option {
   key: OptionKey;
+  /** Untuk pilihan bergambar: deskripsi gambar bagi pembaca layar. */
   text: string;
+  figure?: Figure;
   /** Hanya untuk TKP: bobot nilai 1–5. */
   score?: number;
 }
@@ -14,6 +33,8 @@ export interface Question {
   /** Sub-materi, mis. "Pancasila", "Deret Angka", "Pelayanan Publik". */
   topic: string;
   text: string;
+  /** Hanya untuk soal figural serial dan analogi. */
+  figural?: Figural;
   options: Option[];
   /** Kunci jawaban untuk TWK & TIU. TKP tidak punya kunci tunggal. */
   answer?: OptionKey;

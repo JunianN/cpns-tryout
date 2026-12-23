@@ -1,5 +1,6 @@
 import { OPTION_KEYS, orderedOptions } from '../lib/exam';
 import type { OptionKey, Question } from '../types';
+import { FigureView } from './Figure';
 
 interface OptionListProps {
   question: Question;
@@ -14,9 +15,11 @@ interface OptionListProps {
 export default function OptionList({ question, order, selected, reveal = false, onSelect }: OptionListProps) {
   const isTkp = question.category === 'TKP';
   const interactive = !!onSelect && !reveal;
+  const isFigural = question.options.some((o) => o.figure);
+  const itemLayout = isFigural ? 'h-full flex-col items-center gap-2' : 'items-start gap-3';
 
   return (
-    <ul className="space-y-2.5" role="radiogroup">
+    <ul className={isFigural ? 'grid grid-cols-2 gap-2.5 sm:grid-cols-5' : 'space-y-2.5'} role="radiogroup">
       {orderedOptions(question, order).map((opt, i) => {
         const isSelected = selected === opt.key;
         const isKey = !isTkp && question.answer === opt.key;
@@ -44,7 +47,11 @@ export default function OptionList({ question, order, selected, reveal = false, 
             >
               {OPTION_KEYS[i]}
             </span>
-            <span className="flex-1 pt-1 text-left leading-relaxed">{opt.text}</span>
+            {opt.figure ? (
+              <FigureView figure={opt.figure} />
+            ) : (
+              <span className="flex-1 pt-1 text-left leading-relaxed">{opt.text}</span>
+            )}
             {reveal && isTkp && (
               <span className="shrink-0 rounded-md bg-white px-2 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">
                 {opt.score} poin
@@ -64,12 +71,12 @@ export default function OptionList({ question, order, selected, reveal = false, 
                 role="radio"
                 aria-checked={isSelected}
                 onClick={() => onSelect(opt.key)}
-                className={`flex w-full items-start gap-3 rounded-xl border p-3 transition hover:border-blue-400 ${tone}`}
+                className={`flex w-full ${itemLayout} rounded-xl border p-3 transition hover:border-blue-400 ${tone}`}
               >
                 {content}
               </button>
             ) : (
-              <div className={`flex items-start gap-3 rounded-xl border p-3 ${tone}`}>{content}</div>
+              <div className={`flex ${itemLayout} rounded-xl border p-3 ${tone}`}>{content}</div>
             )}
           </li>
         );

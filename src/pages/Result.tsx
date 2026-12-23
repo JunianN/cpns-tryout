@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import CategoryBadge from '../components/CategoryBadge';
+import { QuestionFigure } from '../components/Figure';
 import OptionList from '../components/OptionList';
 import TopicBreakdown from '../components/TopicBreakdown';
 import { CATEGORY_INFO } from '../lib/config';
@@ -176,6 +177,7 @@ export default function Result() {
                   </span>
                 </div>
                 <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-900">{q.text}</p>
+                {q.figural && <QuestionFigure figural={q.figural} />}
                 <div className="mt-4">
                   <OptionList question={q} order={session.optionOrder?.[q.id]} selected={answer} reveal />
                 </div>

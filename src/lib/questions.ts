@@ -1,9 +1,12 @@
 import type { Category, Question } from '../types';
 import { twk } from '../data/questions/twk';
 import { tiu } from '../data/questions/tiu';
+import { tiuFigural } from '../data/questions/tiu-figural';
 import { tkp } from '../data/questions/tkp';
 
-export const ALL_QUESTIONS: Question[] = [...twk, ...tiu, ...tkp];
+const allTiu: Question[] = [...tiu, ...tiuFigural];
+
+export const ALL_QUESTIONS: Question[] = [...twk, ...allTiu, ...tkp];
 
 export const QUESTION_MAP: Record<string, Question> = Object.fromEntries(
   ALL_QUESTIONS.map((q) => [q.id, q]),
@@ -11,7 +14,7 @@ export const QUESTION_MAP: Record<string, Question> = Object.fromEntries(
 
 export const BY_CATEGORY: Record<Category, Question[]> = {
   TWK: twk,
-  TIU: tiu,
+  TIU: allTiu,
   TKP: tkp,
 };
 

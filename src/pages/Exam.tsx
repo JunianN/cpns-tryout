@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import CategoryBadge from '../components/CategoryBadge';
+import { QuestionFigure } from '../components/Figure';
 import Modal from '../components/Modal';
 import OptionList from '../components/OptionList';
 import { CATEGORY_ORDER } from '../lib/config';
@@ -223,6 +224,7 @@ export default function Exam() {
           </div>
 
           <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-slate-900">{question.text}</p>
+          {question.figural && <QuestionFigure figural={question.figural} />}
 
           <div className="mt-6">
             {/* key per soal: elemen opsi dibuat ulang agar fokus/outline dari soal sebelumnya tidak terbawa. */}

@@ -25,11 +25,11 @@ Nilai ini ada di [`src/lib/config.ts`](src/lib/config.ts). Perbarui bila ada ket
 | Tes | Jumlah | Cakupan |
 | --- | --- | --- |
 | TWK | 60 | Pancasila, UUD 1945, lembaga negara, peraturan perundang-undangan, sejarah, wawasan nusantara, bela negara, integritas, bahasa negara |
-| TIU | 70 | Sinonim, antonim, analogi, silogisme, penalaran analitis, deret, aritmetika, soal cerita, peluang |
+| TIU | 85 | Sinonim, antonim, analogi, silogisme, penalaran analitis, deret, aritmetika, soal cerita, peluang, figural (serial, analogi, ketidaksamaan) |
 | TKP | 90 | Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, anti-radikalisme |
 
 Semua soal ditulis sendiri dan dilengkapi pembahasan. Penyusunan sesi mendahulukan soal yang paling jarang
-muncul di riwayat, dan urutan pilihan A–E diacak di setiap sesi. Isinya dua kali kebutuhan SKD,
+muncul di riwayat, dan urutan pilihan A–E diacak di setiap sesi. Isinya setidaknya dua kali kebutuhan SKD,
 jadi dua simulasi berturut-turut tidak mengulang soal.
 
 ## Tech stack
@@ -61,13 +61,14 @@ juga bisa di-host di sub-path mana pun.
 
 ```
 src/
-├── data/questions/   # bank soal: twk.ts, tiu.ts, tkp.ts
+├── data/questions/   # bank soal: twk.ts, tiu.ts, tiu-figural.ts, tkp.ts
 ├── lib/
 │   ├── config.ts     # komposisi, durasi, passing grade
 │   ├── exam.ts       # membuat sesi, penilaian, format waktu
+│   ├── figure.ts     # geometri dan deskripsi gambar soal figural
 │   ├── questions.ts  # indeks bank soal
 │   └── storage.ts    # persistensi localStorage
-├── components/       # Layout, Modal, OptionList, TopicBreakdown, CategoryBadge
+├── components/       # Layout, Modal, OptionList, Figure, TopicBreakdown, CategoryBadge
 └── pages/            # Home, Exam, Result, History
 ```
 
@@ -77,6 +78,8 @@ Tambahkan objek ke file kategori yang sesuai di `src/data/questions/`. ID harus 
 
 - **TWK/TIU**: isi `answer` dengan kunci (`'A'`–`'E'`).
 - **TKP**: beri setiap opsi `score` 1–5, masing-masing tepat satu kali.
+- **TIU figural**: tambahkan di `tiu-figural.ts` dengan fungsi `serial`, `analogi`, atau `berbeda`. Gambar disusun dari data
+  bentuk dan dirender sebagai SVG, jadi tidak perlu file gambar.
 
 `npm test` akan gagal bila ada ID ganda, kunci tidak valid, bobot TKP tidak lengkap, atau jumlah soal suatu kategori
 kurang dari komposisi SKD. Karena urutan pilihan diacak, jangan menyebut huruf pilihan di pembahasan (mis. "pilihan D");
@@ -85,10 +88,9 @@ sebutkan isinya. Buat panjang pilihan setara, agar jawaban terbaik tidak bisa di
 ## Rencana pengembangan
 
 1. Perbanyak bank soal dari 2× menjadi sekitar 3× komposisi SKD agar setiap simulasi lebih bervariasi.
-2. Soal bergambar (TIU figural): tambahkan field `image` pada `Question`.
-3. Statistik per topik gabungan dari seluruh riwayat (sekarang baru per sesi), dan latihan ulang soal yang salah.
-4. PWA/offline.
-5. Backend (mis. Supabase) untuk akun, sinkronisasi riwayat, panel admin soal, dan leaderboard.
+2. Statistik per topik gabungan dari seluruh riwayat (sekarang baru per sesi), dan latihan ulang soal yang salah.
+3. PWA/offline.
+4. Backend (mis. Supabase) untuk akun, sinkronisasi riwayat, panel admin soal, dan leaderboard.
 
 ---
 
